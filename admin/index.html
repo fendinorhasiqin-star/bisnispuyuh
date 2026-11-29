@@ -458,7 +458,7 @@ tbody td{color:#465243;border-color:#e1e6df}
 
           <div class="metric-grid">
             <article class="metric-card"><div class="metric-top"><span>Total pengguna</span><span class="metric-icon mint">♙</span></div><div class="metric-value" id="m-total">–</div><div class="metric-foot" id="m-total-foot">Memuat…</div></article>
-            <article class="metric-card"><div class="metric-top"><span>Pengguna aktif</span><span class="metric-icon blue">◉</span></div><div class="metric-value" id="m-active">–</div><div class="metric-foot" id="m-active-foot">Sudah punya catatan</div></article>
+            <article class="metric-card"><div class="metric-top"><span>Pengguna aktif</span><span class="metric-icon blue">◉</span></div><div class="metric-value" id="m-active">–</div><div class="metric-foot" id="m-active-foot">Mencatat dalam 5 hari terakhir</div></article>
             <article class="metric-card"><div class="metric-top"><span>Pengguna baru</span><span class="metric-icon amber">✚</span></div><div class="metric-value" id="m-new">–</div><div class="metric-foot" id="m-new-foot">Bulan ini</div></article>
             <article class="metric-card"><div class="metric-top"><span>Perlu perhatian</span><span class="metric-icon rose">!</span></div><div class="metric-value" id="m-attn">–</div><div class="metric-foot" id="m-attn-foot">Belum mengisi WhatsApp</div><div class="attention-link"><a href="#users">Tinjau pengguna <span>→</span></a></div></article>
           </div>
@@ -474,13 +474,13 @@ tbody td{color:#465243;border-color:#e1e6df}
 
         <section class="page" data-page="users" hidden>
           <div class="page-heading"><div><div class="eyebrow">KANDANGPUYUH.COM <span>·</span> PENGELOLAAN</div><h1>Pengguna</h1><p>Kelola dan pantau akun pengguna KandangPuyuh.</p></div><span class="date-chip">♙ <span id="user-total">0</span> pengguna</span></div>
-          <section class="panel users-panel full-users"><div class="panel-heading user-toolbar"><div><h2>Semua pengguna</h2><p>Daftar akun yang terdaftar di aplikasi</p></div><label class="search-box"><span>⌕</span><input id="user-search" type="search" placeholder="Cari nama, email, atau nomor" /></label><select class="select-chip" id="user-filter" aria-label="Filter pengguna"><option value="all">Semua pengguna</option><option value="active7">Aktif 7 hari terakhir</option><option value="idle14">Tidak aktif 14+ hari</option><option value="idle30">Tidak aktif 30+ hari</option><option value="never">Belum pernah mencatat</option><option value="noted">Punya catatan admin</option><option value="followup">Perlu follow-up</option></select><select class="select-chip" id="user-sort" aria-label="Urutkan pengguna"><option value="joined_desc">Terbaru bergabung</option><option value="joined_asc">Paling lama bergabung</option><option value="last_desc">Aktivitas terakhir</option><option value="count_desc">Paling banyak catatan</option><option value="name_asc">Nama A–Z</option></select></div><div class="table-wrap"><table class="cardtable cardtable-users"><thead><tr><th>PENGGUNA</th><th>WHATSAPP</th><th>NAMA PETERNAKAN</th><th>TANGGAL BERGABUNG</th><th>STATUS</th><th></th></tr></thead><tbody id="all-users"></tbody></table></div><div class="table-foot" id="table-foot"></div></section>
+          <section class="panel users-panel full-users"><div class="panel-heading user-toolbar"><div><h2>Semua pengguna</h2><p>Daftar akun yang terdaftar di aplikasi</p></div><label class="search-box"><span>⌕</span><input id="user-search" type="search" placeholder="Cari nama, email, atau nomor" /></label><select class="select-chip" id="user-filter" aria-label="Filter pengguna"><option value="all">Semua pengguna</option><option value="active">Aktif</option><option value="idle">Tidak aktif 5+ hari</option><option value="idle30">Tidak aktif 30+ hari</option><option value="never">Belum pernah mencatat</option><option value="noted">Punya catatan admin</option><option value="followup">Perlu follow-up</option></select><select class="select-chip" id="user-sort" aria-label="Urutkan pengguna"><option value="joined_desc">Terbaru bergabung</option><option value="joined_asc">Paling lama bergabung</option><option value="last_desc">Aktivitas terakhir</option><option value="count_desc">Paling banyak catatan</option><option value="name_asc">Nama A–Z</option></select></div><div class="table-wrap"><table class="cardtable cardtable-users"><thead><tr><th>PENGGUNA</th><th>WHATSAPP</th><th>NAMA PETERNAKAN</th><th>TANGGAL BERGABUNG</th><th>STATUS</th><th></th></tr></thead><tbody id="all-users"></tbody></table></div><div class="table-foot" id="table-foot"></div></section>
           <footer class="footer"><span>© 2026 KandangPuyuh</span><span>Panel administrasi <i>·</i> v1.1</span></footer>
         </section>
 
         <section class="page" data-page="reports" hidden>
           <div class="page-heading"><div><div class="eyebrow">KANDANGPUYUH.COM <span>·</span> ANALITIK</div><h1>Laporan</h1><p>Ringkasan performa dan aktivitas pengguna aplikasi.</p></div><span class="date-chip">◷ <span id="report-month-label"></span></span></div>
-          <div class="report-cards"><article class="report-card"><span>Total pengguna</span><strong id="r-total">–</strong><small id="r-total-sub">Semua akun terdaftar</small></article><article class="report-card"><span>Pengguna aktif</span><strong id="r-active">–</strong><small id="r-active-sub">Sudah punya catatan</small></article><article class="report-card"><span>Pendaftaran bulan ini</span><strong id="r-new">–</strong><small id="r-new-sub">Bulan berjalan</small></article></div>
+          <div class="report-cards"><article class="report-card"><span>Total pengguna</span><strong id="r-total">–</strong><small id="r-total-sub">Semua akun terdaftar</small></article><article class="report-card"><span>Pengguna aktif</span><strong id="r-active">–</strong><small id="r-active-sub">Mencatat dalam 5 hari terakhir</small></article><article class="report-card"><span>Pendaftaran bulan ini</span><strong id="r-new">–</strong><small id="r-new-sub">Bulan berjalan</small></article></div>
           <section class="panel report-note"><div class="report-note-icon">✦</div><div><h2 id="r-note-title">Ringkasan pengguna</h2><p id="r-note-text">Memuat data…</p></div></section>
           <section class="panel users-panel"><div class="panel-heading"><div><h2>Pendaftaran terbaru</h2><p>10 pengguna yang terakhir bergabung</p></div></div><div class="table-wrap"><table class="cardtable cardtable-users"><thead><tr><th>PENGGUNA</th><th>WHATSAPP</th><th>NAMA PETERNAKAN</th><th>TANGGAL BERGABUNG</th><th>STATUS</th><th></th></tr></thead><tbody id="report-users"></tbody></table></div></section>
           <footer class="footer"><span>© 2026 KandangPuyuh</span><span>Panel administrasi <i>·</i> v1.1</span></footer>
@@ -1120,6 +1120,8 @@ return {
   // ---------- Data pengguna ----------
   const TAGS = { followup: 'Perlu follow-up', issue: 'Ada masalah', lead: 'Calon berbayar', big: 'Peternak besar', contacted: 'Sudah dihubungi' };
   let notes = {}, notesReady = true, noteUid = null;
+  // Tidak mencatat selama sekian hari = dianggap tidak aktif.
+  const IDLE_DAYS = 5;
   const daysSince = (d) => (d ? Math.floor((Date.now() - d.getTime()) / 864e5) : null);
   function lastLabel(u) {
     if (u.total === 0) return 'Belum pernah mencatat';
@@ -1143,7 +1145,6 @@ return {
       email, farm,
       whatsapp: u.whatsapp || '',
       joined, counts, total,
-      active: total > 0,
       color: COLORS[hashOf(u.id) % COLORS.length],
     };
   }
@@ -1183,7 +1184,7 @@ return {
         u.note = notes[u.id] ? notes[u.id].note : '';
         u.tag = notes[u.id] ? notes[u.id].tag : '';
         const dd = daysSince(u.last);
-        u.state = u.total === 0 ? 'never' : (dd !== null && dd < 14 ? 'active' : 'idle');
+        u.state = u.total === 0 ? 'never' : (dd !== null && dd < IDLE_DAYS ? 'active' : 'idle');
       });
       loadError = null;
       lastLoaded = new Date();
@@ -1224,8 +1225,8 @@ return {
     const fv = $('#user-filter').value, sv = $('#user-sort').value;
     const okF = (u) => {
       const dd = daysSince(u.last);
-      if (fv === 'active7') return dd !== null && dd <= 7;
-      if (fv === 'idle14') return u.total > 0 && (dd === null || dd >= 14);
+      if (fv === 'active') return u.state === 'active';
+      if (fv === 'idle') return u.state === 'idle';
       if (fv === 'idle30') return u.total > 0 && (dd === null || dd >= 30);
       if (fv === 'never') return u.total === 0;
       if (fv === 'noted') return !!(u.note || u.tag);
@@ -1267,7 +1268,7 @@ return {
       return;
     }
 
-    const active = users.filter((u) => u.active).length;
+    const active = users.filter((u) => u.state === 'active').length;
     const newNow = countJoined(thisKey), newPrev = countJoined(prevKey);
     const noWa = users.filter((u) => !u.whatsapp).length;
     const diff = newNow - newPrev;
@@ -1276,7 +1277,7 @@ return {
     $('#m-total-foot').innerHTML = trendSpan(`+${newNow}`) + '<span> bergabung bulan ini</span>';
     $('#m-active').textContent = active.toLocaleString('id-ID');
     $('#m-active-foot').innerHTML = users.length
-      ? trendSpan(Math.round((active / users.length) * 100) + '%') + '<span> dari seluruh pengguna sudah punya catatan</span>'
+      ? trendSpan(Math.round((active / users.length) * 100) + '%') + '<span> mencatat dalam 5 hari terakhir</span>'
       : '<span>Belum ada pengguna</span>';
     $('#m-new').textContent = newNow.toLocaleString('id-ID');
     $('#m-new-foot').innerHTML = diff === 0
@@ -1340,7 +1341,7 @@ return {
     $('#report-month-label').textContent = now.toLocaleDateString('id-ID', { month: 'long', year: 'numeric' });
     $('#report-users').innerHTML = rowsOf(users.slice(0, 10), 'Belum ada pengguna yang mendaftar.');
     if (!ok) { ['r-total', 'r-active', 'r-new'].forEach((id) => { $('#' + id).textContent = '–'; }); $('#r-note-text').textContent = loaded ? 'Data belum termuat.' : 'Memuat data…'; return; }
-    const active = users.filter((u) => u.active).length;
+    const active = users.filter((u) => u.state === 'active').length;
     const newNow = countJoined(monthKey(now));
     const pct = users.length ? Math.round((active / users.length) * 100) : 0;
     $('#r-total').textContent = users.length.toLocaleString('id-ID');
@@ -1348,7 +1349,7 @@ return {
     $('#r-active-sub').innerHTML = `<b>${pct}%</b> dari seluruh pengguna`;
     $('#r-new').textContent = newNow.toLocaleString('id-ID');
     $('#r-note-title').textContent = 'Ringkasan pengguna';
-    $('#r-note-text').textContent = `Ada ${newNow} pengguna baru bergabung bulan ini. Pengguna aktif (yang sudah punya catatan) mencapai ${pct}% dari seluruh akun terdaftar.`;
+    $('#r-note-text').textContent = `Ada ${newNow} pengguna baru bergabung bulan ini. Pengguna aktif (mencatat dalam 5 hari terakhir) mencapai ${pct}% dari seluruh akun terdaftar.`;
   }
 
   function renderAll() {
