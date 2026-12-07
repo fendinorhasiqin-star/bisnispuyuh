@@ -454,7 +454,7 @@ tbody td{color:#465243;border-color:#e1e6df}
         <div class="alert-banner" id="load-alert" role="alert" hidden></div>
 
         <section class="page" data-page="dashboard">
-          <div class="page-heading"><div><div class="eyebrow">KANDANGPUYUH.COM <span>·</span> OVERVIEW</div><h1>WELCOME BACK SUPERADMIN</h1><p>Pantau perkembangan pengguna dan aktivitas aplikasi Anda.</p></div><div class="heading-actions"><span class="date-chip"><span>◷</span> <span id="today-label"></span></span><button class="button button-secondary" id="open-price-modal" type="button">Update harga telur</button><button class="button button-primary" id="view-users" type="button">Lihat pengguna <span>→</span></button></div></div>
+          <div class="page-heading"><div><div class="eyebrow">KANDANGPUYUH.COM <span>·</span> OVERVIEW</div><h1>WELCOME BACK SUPERADMIN</h1><p>Pantau perkembangan pengguna dan aktivitas aplikasi Anda.</p></div><div class="heading-actions"><span class="date-chip"><span>◷</span> <span id="today-label"></span></span><button class="button button-secondary" id="open-price-modal" type="button">Update harga telur</button><button class="button button-secondary" id="open-push-modal" type="button">Kirim notifikasi</button><button class="button button-primary" id="view-users" type="button">Lihat pengguna <span>→</span></button></div></div>
 
           <div class="metric-grid">
             <article class="metric-card"><div class="metric-top"><span>Total pengguna</span><span class="metric-icon mint">♙</span></div><div class="metric-value" id="m-total">–</div><div class="metric-foot" id="m-total-foot">Memuat…</div></article>
@@ -481,6 +481,7 @@ tbody td{color:#465243;border-color:#e1e6df}
         <section class="page" data-page="reports" hidden>
           <div class="page-heading"><div><div class="eyebrow">KANDANGPUYUH.COM <span>·</span> ANALITIK</div><h1>Laporan</h1><p>Ringkasan performa dan aktivitas pengguna aplikasi.</p></div><span class="date-chip">◷ <span id="report-month-label"></span></span></div>
           <div class="report-cards"><article class="report-card"><span>Total pengguna</span><strong id="r-total">–</strong><small id="r-total-sub">Semua akun terdaftar</small></article><article class="report-card"><span>Pengguna aktif</span><strong id="r-active">–</strong><small id="r-active-sub">Mencatat dalam 5 hari terakhir</small></article><article class="report-card"><span>Pendaftaran bulan ini</span><strong id="r-new">–</strong><small id="r-new-sub">Bulan berjalan</small></article></div>
+          <section class="panel" id="farm-report" style="margin-bottom:17px;padding:16px"><div class="panel-heading" style="padding:0"><div><h2>Seluruh peternakan</h2><p>Gabungan catatan semua pengguna</p></div></div><div id="farm-totals" aria-live="polite"></div></section>
           <section class="panel report-note"><div class="report-note-icon">✦</div><div><h2 id="r-note-title">Ringkasan pengguna</h2><p id="r-note-text">Memuat data…</p></div></section>
           <section class="panel users-panel"><div class="panel-heading"><div><h2>Pendaftaran terbaru</h2><p>10 pengguna yang terakhir bergabung</p></div></div><div class="table-wrap"><table class="cardtable cardtable-users"><thead><tr><th>PENGGUNA</th><th>WHATSAPP</th><th>NAMA PETERNAKAN</th><th>TANGGAL BERGABUNG</th><th>STATUS</th><th></th></tr></thead><tbody id="report-users"></tbody></table></div></section>
           <footer class="footer"><span>© 2026 KandangPuyuh</span><span>Panel administrasi <i>·</i> v1.1</span></footer>
@@ -526,6 +527,18 @@ tbody td{color:#465243;border-color:#e1e6df}
     </section>
   </div>
 
+  <div class="modal-backdrop" id="push-modal" hidden>
+    <section class="user-modal" role="dialog" aria-modal="true" aria-labelledby="push-modal-title">
+      <div class="modal-top"><div><h2 id="push-modal-title" style="font:700 16px Manrope,sans-serif">Kirim notifikasi</h2><p style="font-size:12px;color:#879184;margin-top:4px" id="push-target"></p></div><button class="modal-close" id="push-modal-close" type="button" aria-label="Tutup">×</button></div>
+      <form id="push-form" style="margin-top:18px">
+        <div class="field"><label for="push-title">Judul</label><input id="push-title" type="text" maxlength="60" required /></div>
+        <div class="field"><label for="push-body">Isi pesan</label><input id="push-body" type="text" maxlength="180" required /></div>
+        <p class="counts-note" id="push-status" role="status"></p>
+        <button class="button button-primary" id="push-send" type="submit">Kirim</button>
+      </form>
+    </section>
+  </div>
+
   <div class="modal-backdrop" id="user-modal" hidden>
     <section class="user-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
       <button class="modal-close modal-back" id="modal-close" type="button">‹ Kembali</button>
@@ -536,6 +549,7 @@ tbody td{color:#465243;border-color:#e1e6df}
       <div class="drawer-pane" data-pane="profile" hidden>
         <div class="modal-details"><div><span>WhatsApp</span><strong id="modal-whatsapp"></strong></div><div><span>Nama peternakan</span><strong id="modal-farm"></strong></div><div><span>ID pengguna</span><strong id="modal-id"></strong></div><div><span>Tanggal bergabung</span><strong id="modal-date"></strong></div></div>
         <a class="button button-primary finance-button" id="modal-wa" target="_blank" rel="noopener noreferrer" hidden>Chat lewat WhatsApp <span>→</span></a>
+        <button class="button button-secondary finance-button" id="modal-push" type="button">Kirim notifikasi ke pengguna ini</button>
         <p class="counts-note" id="modal-counts"></p>
       </div>
       <div class="drawer-pane" data-pane="notes" hidden><div class="note-box" style="margin:14px 0 4px;text-align:left"><label style="font-size:11px;font-weight:700;color:#737e70">Catatan admin <span style="font-weight:400">· hanya terlihat admin</span></label><select class="select-chip" id="note-tag" style="width:100%;margin:6px 0"><option value="">Tanpa label</option><option value="followup">Perlu follow-up</option><option value="issue">Ada masalah / komplain</option><option value="lead">Calon pelanggan berbayar</option><option value="big">Peternak besar</option><option value="contacted">Sudah dihubungi</option></select><textarea id="note-text" maxlength="2000" rows="4" placeholder="Tulis catatan tentang pengguna ini…" style="width:100%;border:1px solid var(--line);border-radius:8px;padding:9px;font-size:12px;resize:vertical"></textarea><div style="display:flex;align-items:center;gap:10px;margin-top:6px"><button class="button button-secondary" id="note-save" type="button">Simpan catatan</button><small id="note-status" style="color:var(--muted);font-size:11px;line-height:1.4"></small></div></div></div>
@@ -975,6 +989,22 @@ window.Services = window.Services || {};
       20000
     );
     return rows.map((r) => ({ ...(r.data || {}), id: r.id, user_id: r.user_id }));
+  };
+
+  // Seluruh catatan kandang semua pengguna, diambil bertahap sampai habis.
+  service.listAllRecords = () => fetchAll(
+    () => sb.from("records").select("user_id,coll,id,data")
+      .in("coll", ["production", "sales", "expenses", "damaged", "deaths", "restocks", "incomes", "meta"])
+      .order("user_id").order("coll").order("id"),
+    Infinity
+  );
+  service.sendPush = async (message) => {
+    const { data, error } = await sb.functions.invoke("send-push", { body: message });
+    if (!error) return data;
+    let detail = "";
+    try { detail = (await error.context.json()).error || ""; } catch (_) {}
+    if (error.context?.status === 404 || error.name === "FunctionsFetchError") detail = "Fungsi send-push belum dipasang di Supabase, atau tidak ada koneksi.";
+    throw new Error(detail || error.message);
   };
 
   // Catatan admin per pengguna (tabel admin_notes, lihat admin-notes.sql).
@@ -1443,6 +1473,95 @@ return {
     $('#finance-note').textContent = `Pemasukan dihitung dari pembayaran yang sudah diterima ditambah pemasukan lain, sama seperti di aplikasi. Piutang penjualan yang belum dibayar (semua waktu): ${formatRupiah(data.receivable)}.`;
   }
 
+  // ---------- Laporan seluruh peternakan ----------
+  let farms = null, farmsLoading = false, farmsError = null;
+  const KINDS = ['production', 'sales', 'expenses', 'damaged', 'deaths', 'restocks', 'incomes'];
+  async function loadFarms() {
+    if (farms || farmsLoading || !loaded || loadError) { renderFarms(); return; }
+    farmsLoading = true; farmsError = null; renderFarms();
+    try {
+      const byUser = {};
+      const blank = () => ({ records: Object.fromEntries(KINDS.map((k) => [k, []])), settings: {} });
+      users.forEach((u) => { byUser[u.id] = PREVIEW_MODE ? previewDetail(u.id) : blank(); });
+      if (!PREVIEW_MODE) (await Services.puyuhku.listAllRecords()).forEach((r) => {
+        const f = byUser[r.user_id];
+        if (!f) return; // akun admin tidak dihitung
+        if (r.coll === 'meta') { if (r.id === 'settings') f.settings = r.data || {}; }
+        else f.records[r.coll].push({ ...(r.data || {}), id: r.id });
+      });
+      farms = byUser;
+    } catch (e) { farmsError = e; }
+    farmsLoading = false; renderFarms();
+  }
+  function renderFarms() {
+    const box = $('#farm-totals');
+    if (farmsError) { box.innerHTML = `<p class="counts-note">${describeError(farmsError)} <button class="view-button" type="button" id="farms-retry">Coba lagi</button></p>`; return; }
+    if (!farms) { box.innerHTML = '<p class="counts-note">Memuat data…</p>'; return; }
+    const now = new Date();
+    const months = Array.from({ length: 6 }, (_, i) => ({ key: monthKey(new Date(now.getFullYear(), now.getMonth() - i, 1)), panen: 0, jual: 0, nilai: 0, mati: 0 }));
+    const todayEnd = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+    const total = { pop: 0, laying: 0, stock: 0, withBirds: 0, skipped: 0 }, top = [];
+    users.forEach((u) => {
+      const f = farms[u.id];
+      if (!f) return;
+      try {
+        const k = kandangSummary(f.records, f.settings);
+        total.pop += k.pop; total.laying += k.laying; total.stock += k.eggStock;
+        if (k.pop > 0) { total.withBirds++; top.push({ name: u.farm || u.name, pop: k.pop }); }
+      } catch (e) { total.skipped++; }
+      const add = (list, field, value) => list.forEach((x) => {
+        const d = toDate(x.date);
+        if (!d || d >= todayEnd) return;
+        const m = months.find((z) => z.key === monthKey(d));
+        if (m) m[field] += num(value(x));
+      });
+      add(f.records.production, 'panen', (x) => Math.max(0, num(x.kg ?? x.qty) - num(x.damagedKg)));
+      add(f.records.sales, 'jual', (x) => x.kgEquivalent ?? x.qty);
+      add(f.records.sales, 'nilai', (x) => x.total);
+      add(f.records.deaths, 'mati', (x) => x.qty);
+    });
+    top.sort((a, b) => b.pop - a.pop);
+    const cur = months[0];
+    box.innerHTML =
+      group('Saat ini',
+        tile('Total puyuh', angka(total.pop) + ' ekor', `${total.withBirds} peternakan punya puyuh`, true) +
+        tile('Sedang bertelur', angka(total.laying) + ' ekor') + tile('Stok telur', kg(total.stock))) +
+      group('Bulan ini',
+        tile('Panen', kg(cur.panen)) + tile('Telur terjual', kg(cur.jual)) +
+        tile('Nilai penjualan', formatRupiah(cur.nilai), 'Termasuk yang belum dibayar') + tile('Mati/afkir', angka(cur.mati) + ' ekor')) +
+      group('6 bulan terakhir', months.map((m) => tile(escapeHtml(monthLabel(m.key)), kg(m.panen) + ' panen', `Terjual ${kg(m.jual)} · ${formatRupiah(m.nilai)} · mati/afkir ${angka(m.mati)} ekor`, true)).join('')) +
+      (top.length ? group('Peternakan terbesar', top.slice(0, 5).map((t, i) => tile(`${i + 1}. ${escapeHtml(t.name)}`, angka(t.pop) + ' ekor', '', true)).join('')) : '') +
+      (total.skipped ? `<p class="counts-note">${total.skipped} pengguna tidak ikut dihitung di "Saat ini" karena datanya tidak bisa dibaca.</p>` : '');
+  }
+
+  // ---------- Kirim notifikasi ----------
+  let pushUid = null;
+  function openPush(u) {
+    pushUid = u ? u.id : null;
+    $('#push-form').reset();
+    $('#push-status').textContent = '';
+    $('#push-target').textContent = u ? `Hanya untuk ${u.name}` : 'Untuk semua pengguna yang mengaktifkan notifikasi';
+    $('#user-modal').hidden = true;
+    $('#push-modal').hidden = false;
+  }
+  $('#open-push-modal').addEventListener('click', () => openPush(null));
+  $('#modal-push').addEventListener('click', () => openPush(users.find((u) => u.id === noteUid)));
+  $('#push-modal-close').addEventListener('click', () => { $('#push-modal').hidden = true; });
+  $('#push-form').addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const title = $('#push-title').value.trim(), body = $('#push-body').value.trim();
+    const st = $('#push-status'), btn = $('#push-send');
+    if (!title || !body) { st.textContent = 'Isi judul dan pesan.'; return; }
+    if (!pushUid && !confirm('Kirim notifikasi ini ke SEMUA pengguna?')) return;
+    btn.disabled = true; st.textContent = 'Mengirim…';
+    try {
+      const r = PREVIEW_MODE ? { total: 0, sent: 0, failed: 0 } : await Services.puyuhku.sendPush({ title, body, userId: pushUid });
+      st.textContent = r.total ? `Terkirim ke ${r.sent} perangkat` + (r.failed ? `, gagal ${r.failed}.` : '.') : 'Tidak ada perangkat yang mengaktifkan notifikasi.';
+      Log.add('kirim_notifikasi', title);
+    } catch (e) { st.textContent = 'Gagal: ' + e.message; }
+    btn.disabled = false;
+  });
+
   // ---------- Router ----------
   // ---------- Harga jual pengguna ----------
   let sales = null, salesLoading = false, salesError = null, market = null;
@@ -1516,6 +1635,7 @@ return {
     const bottomNav = $('#bottom-nav');
     if (bottomNav) bottomNav.hidden = page === 'user-finance';
     if (page === 'prices') loadSales();
+    if (page === 'reports') loadFarms();
     $('#sidebar').classList.remove('open');
     if (scroll) window.scrollTo(0, 0);
     restoreUser();
@@ -1532,7 +1652,7 @@ return {
   let depth = (history.state && history.state.d) || 0;
   if (!history.state) history.replaceState({ d: 0 }, '');
 
-  const overlayOpen = () => !$('#user-modal').hidden ? 'user' : !$('#price-modal').hidden ? 'price' : $('#sidebar').classList.contains('open') ? 'menu' : '';
+  const overlayOpen = () => !$('#user-modal').hidden ? 'user' : !$('#price-modal').hidden ? 'price' : !$('#push-modal').hidden ? 'push' : $('#sidebar').classList.contains('open') ? 'menu' : '';
   const showBack = () => { backBtn.hidden = depth === 0 && ['', '#', '#dashboard'].includes(location.hash); };
 
   function syncOverlayHistory() {
@@ -1547,7 +1667,7 @@ return {
     showBack();
   }
   const watcher = new MutationObserver(syncOverlayHistory);
-  ['#user-modal', '#price-modal'].forEach((i) => watcher.observe($(i), { attributes: true, attributeFilter: ['hidden'] }));
+  ['#user-modal', '#price-modal', '#push-modal'].forEach((i) => watcher.observe($(i), { attributes: true, attributeFilter: ['hidden'] }));
   watcher.observe($('#sidebar'), { attributes: true, attributeFilter: ['class'] });
 
   // Kembalikan detail pengguna sesuai riwayat (misalnya pulang dari laporan keuangan lengkap).
@@ -1562,6 +1682,7 @@ return {
     const ov = (e.state && e.state.ov) || '';
     if (ov !== 'user') $('#user-modal').hidden = true;
     if (ov !== 'price') $('#price-modal').hidden = true;
+    if (ov !== 'push') $('#push-modal').hidden = true;
     $('#sidebar').classList.toggle('open', ov === 'menu');
     restoreUser();
     showBack();
@@ -1787,7 +1908,8 @@ return {
     const btn = event.target.closest('[data-user-id]');
     if (btn) showUser(users.find((u) => u.id === btn.dataset.userId));
     if (event.target === modal || event.target.closest('#modal-close')) modal.hidden = true;
-    if (event.target.closest('#alert-retry') || event.target.closest('#btn-reload')) loadData();
+    if (event.target.closest('#alert-retry') || event.target.closest('#btn-reload')) { farms = null; loadData(); }
+    if (event.target.closest('#farms-retry')) { farmsError = null; loadFarms(); }
     if (event.target.closest('#finance-retry')) { delete financeCache[financeUid]; loadFinance(financeUid); renderFinance(); }
   });
   document.addEventListener('keydown', (event) => { if (event.key === 'Escape') modal.hidden = true; });
@@ -1841,7 +1963,7 @@ return {
 
   $('#btn-logout').addEventListener('click', async () => {
     await Auth.logout();
-    users = []; loaded = false; loadError = null;
+    users = []; loaded = false; loadError = null; farms = null;
     Object.keys(financeCache).forEach((k) => delete financeCache[k]);
     showLogin();
   });
