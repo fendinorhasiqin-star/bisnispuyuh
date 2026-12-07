@@ -545,7 +545,7 @@ tbody td{color:#465243;border-color:#e1e6df}
       <div class="modal-top"><div class="modal-user-head"><div class="user-avatar large" id="modal-avatar">A</div><div><h2 id="modal-title">Nama pengguna</h2><p id="modal-email"></p></div></div></div>
       <div class="drawer-status"><span class="status-badge" id="modal-status">Aktif</span><small id="modal-last"></small></div>
       <div class="drawer-tabs" role="tablist"><button type="button" class="on" data-tab="summary">Kandang</button><button type="button" data-tab="finance">Keuangan</button><button type="button" data-tab="profile">Profil</button><button type="button" data-tab="notes" id="tab-notes">Catatan</button></div>
-      <div class="drawer-pane" data-pane="summary"><div id="modal-kandang" aria-live="polite"></div></div>
+      <div class="drawer-pane" data-pane="summary"><div id="modal-activity" aria-live="polite"></div><div id="modal-kandang" aria-live="polite"></div></div>
       <div class="drawer-pane" data-pane="profile" hidden>
         <div class="modal-details"><div><span>WhatsApp</span><strong id="modal-whatsapp"></strong></div><div><span>Nama peternakan</span><strong id="modal-farm"></strong></div><div><span>ID pengguna</span><strong id="modal-id"></strong></div><div><span>Tanggal bergabung</span><strong id="modal-date"></strong></div></div>
         <a class="button button-primary finance-button" id="modal-wa" target="_blank" rel="noopener noreferrer" hidden>Chat lewat WhatsApp <span>→</span></a>
@@ -1005,6 +1005,14 @@ window.Services = window.Services || {};
     try { detail = (await error.context.json()).error || ""; } catch (_) {}
     if (error.context?.status === 404 || error.name === "FunctionsFetchError") detail = "Fungsi send-push belum dipasang di Supabase, atau tidak ada koneksi.";
     throw new Error(detail || error.message);
+  };
+
+  // 10 catatan yang paling baru disimpan oleh satu pengguna.
+  service.recentActivity = async (uid) => {
+    const { data, error } = await sb.from("records").select("coll,id,data,updated_at")
+      .eq("user_id", uid).neq("coll", "meta").order("updated_at", { ascending: false }).limit(10);
+    if (error) throw error;
+    return data || [];
   };
 
   // Catatan admin per pengguna (tabel admin_notes, lihat admin-notes.sql).
@@ -1852,8 +1860,51 @@ return {
       group('Piutang', tile('Penjualan belum dibayar', formatRupiah(piutang), '', true));
   }
 
+  // ---------- Aktivitas terakhir ----------
+  function activityText(r) {
+    const d = r.data || {}, n = (v) => angka(v, 3), rp = (v) => (num(v) ? ' · ' + formatRupiah(num(v)) : '');
+    switch (r.coll) {
+      case 'production': return `🥚 Panen ${n(d.kg ?? d.qty)} kg`;
+      case 'sales': return `💵 Jual telur ${n(d.kgEquivalent ?? d.qty)} kg${rp(d.total)}${d.buyer ? ' ke ' + d.buyer : ''}`;
+      case 'expenses': return d.category === 'Pakan' && d.period === 'purchase' && num(d.qty)
+        ? `🌾 Beli pakan ${n(d.qty)} kg${rp(d.amount)}` : `🧾 Pengeluaran ${d.category || ''}${rp(d.amount)}`;
+      case 'damaged': return `⚠️ Telur rusak ${n(d.kg)} kg`;
+      case 'deaths': return `🐦 Puyuh ${String(d.reason || 'mati').toLowerCase()} ${n(d.qty)} ekor`;
+      case 'restocks': return `🐣 Beli bibit ${n(d.qty)} ekor${rp(d.amount)}`;
+      case 'incomes': return `💰 ${d.source || 'Pemasukan lain'}${rp(d.amount)}`;
+      case 'assets': return `🏠 Aset ${d.name || d.category || ''}${rp(d.value)}`;
+      default: return `📝 Catatan ${r.coll}`;
+    }
+  }
+  function activityHtml(rows) {
+    if (!rows.length) return group('🕒 Aktivitas terakhir', tile('Belum ada', 'Belum pernah mencatat', '', true));
+    return group('🕒 Aktivitas terakhir', rows.map((r) => {
+      const at = new Date(r.updated_at), created = parseInt(r.id, 10);
+      const edited = created > 1e12 && at.getTime() - created > 120000;
+      const when = at.toLocaleString('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+      const date = r.data && r.data.date ? ' · untuk tanggal ' + fmtDate(toDate(r.data.date)) : '';
+      return `<div class="stat wide"><strong style="font-size:13px">${escapeHtml(activityText(r))}</strong><small>${escapeHtml((edited ? 'Diubah ' : 'Dicatat ') + when + date)}</small></div>`;
+    }).join(''));
+  }
+  async function loadActivity(uid) {
+    const box = $('#modal-activity');
+    box.innerHTML = '<p class="counts-note">Memuat aktivitas…</p>';
+    try {
+      let rows;
+      if (PREVIEW_MODE) {
+        const { records } = previewDetail(uid);
+        rows = Object.entries(records).flatMap(([coll, list]) => list.map((x) => ({ coll, id: x.id, data: x, updated_at: toDate(x.date).toISOString() })))
+          .sort((a, b) => b.updated_at.localeCompare(a.updated_at)).slice(0, 10);
+      } else rows = await Services.puyuhku.recentActivity(uid);
+      if (detailUid === uid) box.innerHTML = activityHtml(rows);
+    } catch (e) {
+      if (detailUid === uid) box.innerHTML = `<p class="counts-note">${describeError(e)}</p>`;
+    }
+  }
+
   async function loadDetail(uid) {
     detailUid = uid;
+    loadActivity(uid);
     const boxes = [$('#modal-kandang'), $('#modal-money')];
     boxes.forEach((b) => { b.innerHTML = '<p class="counts-note">Memuat data…</p>'; });
     try {
