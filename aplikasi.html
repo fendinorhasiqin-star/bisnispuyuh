@@ -445,7 +445,7 @@ function renderAnalysis(m,cmp){const box=$("analysisBody");if(!box)return;
  if(prod>0&&broken/(prod+broken)>0.03)add(`<b>Telur rusak ${num(broken/(prod+broken)*100)}%</b> (${num(broken)} kg).`,"Lebih sering mengambil telur dan hati-hati saat menyimpan.");
  // 6. Piutang dan penyusutan
  const due=records.sales.filter(x=>inP(x.date,m)).reduce((a,x)=>a+saleDue(x),0);
- if(due>0&&due>income*0.2)add(`<b>Uang masih di pembeli ${rp(due)}.</b>`,"Tagih piutang lewat menu Lainnya > Piutang pembeli.");
+ if(due>0&&due>income*0.2)add(`<b>Uang masih di pembeli ${rp(due)}.</b> Ini tidak mengurangi laba, tetapi uang di tangan jadi berkurang.`,"Tagih piutang lewat menu Lainnya > Piutang pembeli.");
  if(loss&&N.tot>0&&N.op>0)add(`<b>Rugi berasal dari penyusutan.</b> Sebelum penyusutan masih untung ${rp(N.op)}.`);
  if(loss&&!N.final)add("<b>Angka masih sementara.</b> Semua uang beli pakan dihitung sebagai biaya periode ini, padahal pakannya mungkin belum habis.","Catat pembelian pakan beserta sisa stoknya, atau lakukan Cek stok fisik.");
  const head=loss?`Pada periode ini Anda <b class="negative">rugi ${rp(-N.net)}</b>.`:N.net>0?`Pada periode ini Anda <b class="positive">untung ${rp(N.net)}</b>.`:"Pada periode ini belum ada untung maupun rugi.",list=l=>'<ul class="howto">'+l.map(x=>`<li>${x}</li>`).join("")+"</ul>";
