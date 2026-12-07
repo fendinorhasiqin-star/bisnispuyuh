@@ -402,6 +402,18 @@ tbody td{color:#465243;border-color:#e1e6df}
 .stat.wide strong{font-size:21px}
 .stat small{display:block;font-size:11px;color:var(--muted);margin-top:2px}
 .drawer-pane{padding-bottom:16px}
+.drawer-head{position:sticky;top:-16px;z-index:5;background:#fff;margin:-16px -4px 12px;padding:12px 4px 0}
+@media(min-width:761px){.drawer-head{top:-20px;margin-top:-20px}}
+.drawer-head .drawer-tabs{margin:8px 0 0}
+.dh-row{display:flex;align-items:center;gap:10px}.dh-row .dh-back{width:40px;height:40px;min-height:40px;flex:0 0 40px;margin:0;padding:0 0 4px;font-size:26px;position:static}
+.dh-name{min-width:0;flex:1}.dh-name h2{font-size:16px;margin:0}.dh-name p{margin:0;font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dh-status{display:flex;align-items:center;gap:8px;margin-top:3px}.dh-status small{font-size:11px;color:var(--muted)}
+.dh-actions{display:flex;gap:8px;margin-top:10px}.dh-actions .button{flex:1;justify-content:center;min-height:40px}.dh-actions [hidden]{display:none}
+#note-save{white-space:nowrap;flex-shrink:0}
+#finance-link{margin-top:14px}
+.warn{border:1px solid #f0cfcb;background:#fbece8;color:#8f2f28;border-radius:12px;padding:10px 12px;margin-bottom:6px;font-size:13px}
+.line{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}.line small{display:block;color:var(--muted);font-size:11px}
+.bars{display:flex;align-items:flex-end;gap:8px;height:130px;border:1px solid var(--line);border-radius:12px;padding:10px}.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:10px;color:var(--muted)}.bars i{display:block;width:100%;background:var(--green);border-radius:5px 5px 0 0;margin:3px 0}
+.more{background:none;border:0;color:var(--green);font-weight:700;font-size:12px;padding:8px 0}
 </style>
 </head>
 <body>
@@ -541,18 +553,18 @@ tbody td{color:#465243;border-color:#e1e6df}
 
   <div class="modal-backdrop" id="user-modal" hidden>
     <section class="user-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-      <button class="modal-close modal-back" id="modal-close" type="button">‹ Kembali</button>
-      <div class="modal-top"><div class="modal-user-head"><div class="user-avatar large" id="modal-avatar">A</div><div><h2 id="modal-title">Nama pengguna</h2><p id="modal-email"></p></div></div></div>
-      <div class="drawer-status"><span class="status-badge" id="modal-status">Aktif</span><small id="modal-last"></small></div>
-      <div class="drawer-tabs" role="tablist"><button type="button" class="on" data-tab="summary">Kandang</button><button type="button" data-tab="finance">Keuangan</button><button type="button" data-tab="profile">Profil</button><button type="button" data-tab="notes" id="tab-notes">Catatan</button></div>
-      <div class="drawer-pane" data-pane="summary"><div id="modal-activity" aria-live="polite"></div><div id="modal-kandang" aria-live="polite"></div></div>
+      <div class="drawer-head">
+        <div class="dh-row"><button class="modal-close modal-back dh-back" id="modal-close" type="button" aria-label="Kembali">‹</button><div class="user-avatar large" id="modal-avatar">A</div><div class="dh-name"><h2 id="modal-title">Nama pengguna</h2><p id="modal-email"></p><div class="dh-status"><span class="status-badge" id="modal-status">Aktif</span><small id="modal-last"></small></div></div></div>
+        <div class="dh-actions"><a class="button button-primary" id="modal-wa" target="_blank" rel="noopener noreferrer" hidden>WhatsApp</a><button class="button button-secondary" id="modal-push" type="button">Kirim notifikasi</button></div>
+        <div class="drawer-tabs" role="tablist"><button type="button" class="on" data-tab="summary">Kandang</button><button type="button" data-tab="finance">Keuangan</button><button type="button" data-tab="profile">Profil</button><button type="button" data-tab="notes" id="tab-notes">Catatan</button></div>
+      </div>
+      <div class="drawer-pane" data-pane="summary"><div id="modal-alerts" aria-live="polite"></div><div id="modal-activity" aria-live="polite"></div><div id="modal-kandang" aria-live="polite"></div></div>
       <div class="drawer-pane" data-pane="profile" hidden>
         <div class="modal-details"><div><span>WhatsApp</span><strong id="modal-whatsapp"></strong></div><div><span>Nama peternakan</span><strong id="modal-farm"></strong></div><div><span>ID pengguna</span><strong id="modal-id"></strong></div><div><span>Tanggal bergabung</span><strong id="modal-date"></strong></div></div>
-        <a class="button button-primary finance-button" id="modal-wa" target="_blank" rel="noopener noreferrer" hidden>Chat lewat WhatsApp <span>→</span></a>
-        <button class="button button-secondary finance-button" id="modal-push" type="button">Kirim notifikasi ke pengguna ini</button>
+        <button class="button button-secondary finance-button" id="copy-id" type="button">Salin ID pengguna</button>
         <p class="counts-note" id="modal-counts"></p>
       </div>
-      <div class="drawer-pane" data-pane="notes" hidden><div class="note-box" style="margin:14px 0 4px;text-align:left"><label style="font-size:11px;font-weight:700;color:#737e70">Catatan admin <span style="font-weight:400">· hanya terlihat admin</span></label><select class="select-chip" id="note-tag" style="width:100%;margin:6px 0"><option value="">Tanpa label</option><option value="followup">Perlu follow-up</option><option value="issue">Ada masalah / komplain</option><option value="lead">Calon pelanggan berbayar</option><option value="big">Peternak besar</option><option value="contacted">Sudah dihubungi</option></select><textarea id="note-text" maxlength="2000" rows="4" placeholder="Tulis catatan tentang pengguna ini…" style="width:100%;border:1px solid var(--line);border-radius:8px;padding:9px;font-size:12px;resize:vertical"></textarea><div style="display:flex;align-items:center;gap:10px;margin-top:6px"><button class="button button-secondary" id="note-save" type="button">Simpan catatan</button><small id="note-status" style="color:var(--muted);font-size:11px;line-height:1.4"></small></div></div></div>
+      <div class="drawer-pane" data-pane="notes" hidden><div class="note-box" style="margin:14px 0 4px;text-align:left"><label style="font-size:11px;font-weight:700;color:#737e70">Catatan admin <span style="font-weight:400">· hanya terlihat admin</span></label><select class="select-chip" id="note-tag" style="width:100%;margin:6px 0"><option value="">Tanpa label</option><option value="followup">Perlu follow-up</option><option value="issue">Ada masalah / komplain</option><option value="lead">Calon pelanggan berbayar</option><option value="big">Peternak besar</option><option value="contacted">Sudah dihubungi</option></select><textarea id="note-text" maxlength="500" rows="3" placeholder="Tulis catatan baru…" style="width:100%;border:1px solid #cbd5c8;border-radius:10px;padding:10px;font:inherit"></textarea><div style="display:flex;align-items:center;gap:10px;margin-top:6px"><button class="button button-secondary" id="note-save" type="button">Simpan</button><small id="note-status" style="color:var(--muted);font-size:11px;line-height:1.4"></small></div></div><div id="note-history"></div></div>
       <div class="drawer-pane" data-pane="finance" hidden>
         <div id="modal-money" aria-live="polite"></div>
         <a class="button button-secondary finance-button" id="finance-link" href="#finance">Buka laporan keuangan lengkap <span>→</span></a>
@@ -1007,10 +1019,10 @@ window.Services = window.Services || {};
     throw new Error(detail || error.message);
   };
 
-  // 5 catatan yang paling baru disimpan oleh satu pengguna.
+  // 20 catatan yang paling baru disimpan oleh satu pengguna.
   service.recentActivity = async (uid) => {
     const { data, error } = await sb.from("records").select("coll,id,data,updated_at")
-      .eq("user_id", uid).neq("coll", "meta").order("updated_at", { ascending: false }).limit(5);
+      .eq("user_id", uid).neq("coll", "meta").order("updated_at", { ascending: false }).limit(20);
     if (error) throw error;
     return data || [];
   };
@@ -1243,7 +1255,7 @@ return {
       ? `<a class="whatsapp-link" href="${escapeHtml(waLink(u.whatsapp))}" target="_blank" rel="noopener noreferrer">${escapeHtml(u.whatsapp)}</a>`
       : '<span class="muted-cell">Belum diisi</span>';
     return `<tr data-user-id="${escapeHtml(u.id)}" style="cursor:pointer">
-      <td class="user-card-person"><div class="person-cell"><span class="user-avatar ${u.color}">${escapeHtml(initials(u.name))}</span><span class="person-info"><span class="user-card-title"><strong>${escapeHtml(u.name)}${u.note ? ` <span title="${escapeHtml(u.note.slice(0, 120))}" style="font-size:11px">📝</span>` : ''}${u.tag ? ` <span class="status-badge" style="margin-left:4px;font-size:10px">${escapeHtml(TAGS[u.tag] || u.tag)}</span>` : ''}</strong></span><span>${escapeHtml(u.email || '(email belum tersimpan)')}</span></span><span class="status-badge user-card-mobile-status ${u.state === 'active' ? '' : 'inactive'}">${u.state === 'active' ? 'Aktif' : u.state === 'idle' ? 'Tidak aktif' : 'Belum aktif'}</span></div></td>
+      <td class="user-card-person"><div class="person-cell"><span class="user-avatar ${u.color}">${escapeHtml(initials(u.name))}</span><span class="person-info"><span class="user-card-title"><strong>${escapeHtml(u.name)}${u.note ? ` <span title="${escapeHtml(u.note.slice(0, 120).replace(/^\[\d{4}-\d{2}-\d{2}\] /, ''))}" style="font-size:11px">📝</span>` : ''}${u.tag ? ` <span class="status-badge" style="margin-left:4px;font-size:10px">${escapeHtml(TAGS[u.tag] || u.tag)}</span>` : ''}</strong></span><span>${escapeHtml(u.email || '(email belum tersimpan)')}</span></span><span class="status-badge user-card-mobile-status ${u.state === 'active' ? '' : 'inactive'}">${u.state === 'active' ? 'Aktif' : u.state === 'idle' ? 'Tidak aktif' : 'Belum aktif'}</span></div></td>
       <td class="user-card-whatsapp" data-label="WhatsApp">${wa}</td>
       <td class="farm-name user-card-farm" data-label="Peternakan">${u.farm ? escapeHtml(u.farm) : '<span class="muted-cell">Belum diisi</span>'}<div class="muted-cell user-card-last" style="font-size:11px;margin-top:3px">${lastLabel(u)}</div></td>
       <td class="user-card-joined" data-label="Bergabung">${fmtDate(u.joined)}</td>
@@ -1805,7 +1817,9 @@ return {
     setTab('summary');
     noteUid = u.id;
     $('#note-tag').value = u.tag || '';
-    $('#note-text').value = u.note || '';
+    $('#note-text').value = '';
+    $('#copy-id').textContent = 'Salin ID pengguna';
+    renderNoteHistory(u.id);
     ['#note-tag', '#note-text', '#note-save'].forEach((i) => { $(i).disabled = !notesReady; });
     $('#note-status').textContent = PREVIEW_MODE && notes[u.id]
       ? 'Contoh pratinjau · tidak tersimpan ke Supabase.'
@@ -1821,7 +1835,41 @@ return {
   }
 
   // ---------- Ringkasan kandang & keuangan di detail pengguna ----------
-  let detailUid = null;
+  let detailUid = null, detailRecords = null;
+  modal.addEventListener('change', (e) => { if (e.target.id === 'money-month' && detailRecords) $('#modal-money').innerHTML = moneyHtml(detailRecords, e.target.value); });
+  modal.addEventListener('click', (e) => {
+    const more = e.target.closest('[data-more]');
+    if (more) { $$('#modal-activity [data-extra]').forEach((x) => { x.hidden = false; }); more.remove(); }
+  });
+  $('#copy-id').addEventListener('click', async () => {
+    const b = $('#copy-id');
+    try { await navigator.clipboard.writeText(noteUid); b.textContent = 'ID tersalin'; } catch (e) { b.textContent = noteUid; }
+  });
+
+  // ---------- Riwayat catatan admin: satu entri per "[tanggal] isi", terbaru di atas ----------
+  const noteEntries = (text) => String(text || '').split(/\n(?=\[\d{4}-\d{2}-\d{2}\] )/).filter((x) => x.trim());
+  function renderNoteHistory(uid) {
+    $('#note-history').innerHTML = noteEntries(notes[uid] && notes[uid].note).map((entry, i) => {
+      const m = entry.match(/^\[(\d{4}-\d{2}-\d{2})\] ([\s\S]*)$/);
+      return `<div class="line"><div style="white-space:pre-wrap">${escapeHtml(m ? m[2] : entry)}<small>${m ? escapeHtml(fmtDate(toDate(m[1]))) : 'Catatan lama'}</small></div><button type="button" class="more" data-del-note="${i}">Hapus</button></div>`;
+    }).join('');
+  }
+  async function storeNote(u, text, tag) {
+    const saved = PREVIEW_MODE
+      ? (text || tag ? { user_id: u.id, note: text, tag, updated_at: new Date().toISOString() } : null)
+      : await Services.puyuhku.saveNote(u.id, { note: text, tag });
+    if (saved) notes[u.id] = saved; else delete notes[u.id];
+    u.note = saved ? saved.note : ''; u.tag = saved ? saved.tag : '';
+    renderNoteHistory(u.id);
+    renderAll();
+  }
+  modal.addEventListener('click', async (e) => {
+    const del = e.target.closest('[data-del-note]'), u = users.find((z) => z.id === noteUid);
+    if (!del || !u || !confirm('Hapus catatan ini?')) return;
+    const list = noteEntries(u.note);
+    list.splice(+del.dataset.delNote, 1);
+    try { await storeNote(u, list.join('\n'), u.tag); } catch (err) { $('#note-status').textContent = 'Gagal menghapus: ' + err.message; }
+  });
   const angka = (n, d = 0) => Number(n || 0).toLocaleString('id-ID', { maximumFractionDigits: d });
   const kg = (n) => angka(n, 2) + ' kg';
   const tile = (label, value, hint, wide) => `<div class="stat${wide ? ' wide' : ''}"><span>${label}</span><strong>${escapeHtml(value)}</strong>${hint ? `<small>${escapeHtml(hint)}</small>` : ''}</div>`;
@@ -1846,18 +1894,56 @@ return {
       group('🌾 Pakan', feedTiles);
   }
 
-  function moneyHtml(d) {
+  const isoDay = (back) => { const x = new Date(); x.setDate(x.getDate() - back); return monthKey(x) + '-' + String(x.getDate()).padStart(2, '0'); };
+  const between = (list, from, to, value) => (list || []).filter((x) => x.date >= from && x.date <= to).reduce((a, x) => a + num(value(x)), 0);
+  const harvestKg = (x) => Math.max(0, num(x.kg ?? x.qty) - num(x.damagedKg));
+  const dueOf = (x) => Math.max(0, num(x.total) - (Array.isArray(x.payments) ? x.payments : [{ amount: x.total }]).reduce((a, p) => a + num(p && p.amount), 0));
+
+  function alertsHtml(u, d, k) {
+    const out = [];
+    if (u && u.state === 'never') out.push('Belum pernah mencatat apa pun.');
+    else if (u && u.state === 'idle') out.push(u.last ? `Tidak mencatat selama ${daysSince(u.last)} hari.` : 'Sudah lama tidak mencatat.');
+    if (k.feed && k.feed.days !== null && k.pop > 0 && k.feed.days <= 7) out.push(`Pakan diperkirakan tinggal ${k.feed.days} hari.`);
+    // 7 hari penuh terakhir dibanding 7 hari sebelumnya (hari ini belum selesai, jadi tidak dihitung)
+    const now7 = between(d.production, isoDay(7), isoDay(1), harvestKg), old7 = between(d.production, isoDay(14), isoDay(8), harvestKg);
+    if (old7 > 0 && now7 < old7 * 0.8) out.push(`Panen 7 hari terakhir turun ${Math.round((1 - now7 / old7) * 100)}% (${kg(old7)} jadi ${kg(now7)}).`);
+    const dead = between((d.deaths || []).filter((x) => x.reason !== 'Afkir'), isoDay(6), isoDay(0), (x) => x.qty);
+    if (dead > 0 && k.pop > 0 && dead / (k.pop + dead) > 0.01) out.push(`Kematian tinggi: ${angka(dead)} ekor dalam 7 hari.`);
+    const late = (d.sales || []).filter((x) => x.date < isoDay(30)).reduce((a, x) => a + dueOf(x), 0);
+    if (late > 0) out.push(`Piutang lewat 30 hari: ${formatRupiah(late)}.`);
+    return out.length ? '<h3 class="stat-title">⚠️ Perlu perhatian</h3>' + out.map((t) => `<div class="warn">${escapeHtml(t)}</div>`).join('') : '';
+  }
+
+  function trendHtml(d) {
+    const now = new Date(), day = now.getDate();
+    const prevStart = new Date(now.getFullYear(), now.getMonth() - 1, 1), prevKey = monthKey(prevStart);
+    const prevDays = new Date(now.getFullYear(), now.getMonth(), 0).getDate();
+    const pad = (n) => String(n).padStart(2, '0');
+    const cur = between(d.production, monthKey(now) + '-01', isoDay(0), harvestKg);
+    const prev = between(d.production, prevKey + '-01', prevKey + '-' + pad(Math.min(day, prevDays)), harvestKg);
+    const months = Array.from({ length: 6 }, (_, i) => {
+      const m = new Date(now.getFullYear(), now.getMonth() - 5 + i, 1), key = monthKey(m);
+      return { label: m.toLocaleDateString('id-ID', { month: 'short' }), v: between(d.production, key + '-01', i === 5 ? isoDay(0) : key + '-31', harvestKg) };
+    });
+    const max = Math.max(...months.map((m) => m.v), 1);
+    const diff = prev > 0 ? Math.round((cur / prev - 1) * 100) : null;
+    return '<h3 class="stat-title">📈 Panen 6 bulan (kg)</h3><div class="bars">' +
+      months.map((m) => `<div><span>${angka(m.v)}</span><i style="height:${Math.round(m.v / max * 70)}%"></i><span>${escapeHtml(m.label)}</span></div>`).join('') +
+      `</div><p class="counts-note">${diff === null ? 'Belum ada data bulan lalu untuk dibandingkan.' : `Bulan ini ${diff >= 0 ? 'naik' : 'turun'} ${Math.abs(diff)}% dibanding tanggal 1–${Math.min(day, prevDays)} bulan lalu.`}</p>`;
+  }
+
+  function moneyHtml(d, month = monthKey(new Date())) {
     const rows = ledgerOf(d), now = monthKey(new Date());
+    const months = [...new Set([now, ...rows.filter((r) => r.date).map((r) => monthKey(r.date))])].sort().reverse();
     const total = (list, type) => list.filter((r) => r.type === type).reduce((a, r) => a + r.amount, 0);
-    const block = (title, list) => group(title,
-      tile('Pemasukan', formatRupiah(total(list, 'income'))) + tile('Pengeluaran', formatRupiah(total(list, 'expense'))) +
-      tile('Selisih', formatRupiah(total(list, 'income') - total(list, 'expense')), '', true));
-    const piutang = d.sales.reduce((a, x) => {
-      const paid = (Array.isArray(x.payments) ? x.payments : [{ amount: num(x.total) }]).reduce((s, p) => s + num(p && p.amount), 0);
-      return a + Math.max(0, num(x.total) - paid);
-    }, 0);
-    return block('Bulan ini', rows.filter((r) => r.date && monthKey(r.date) === now)) + block('Semua periode', rows) +
-      group('Piutang', tile('Penjualan belum dibayar', formatRupiah(piutang), '', true));
+    const list = month === 'all' ? rows : rows.filter((r) => r.date && monthKey(r.date) === month);
+    const debts = (d.sales || []).filter((x) => dueOf(x) > 0).sort((a, b) => String(a.date).localeCompare(String(b.date)));
+    return `<select class="select-chip" id="money-month" aria-label="Pilih periode" style="width:100%;margin-bottom:4px">${[...months, 'all'].map((m) => `<option value="${escapeHtml(m)}"${m === month ? ' selected' : ''}>${m === 'all' ? 'Semua periode' : escapeHtml(monthLabel(m))}</option>`).join('')}</select>` +
+      group('Arus kas',
+        tile('Uang masuk', formatRupiah(total(list, 'income'))) + tile('Uang keluar', formatRupiah(total(list, 'expense'))) +
+        tile('Arus kas', formatRupiah(total(list, 'income') - total(list, 'expense')), 'Bukan laba bersih', true)) +
+      `<h3 class="stat-title">Piutang · ${formatRupiah(debts.reduce((a, x) => a + dueOf(x), 0))}</h3>` +
+      (debts.length ? debts.map((x) => `<div class="line"><div>${escapeHtml(x.buyer || 'Tanpa nama')}<small>${escapeHtml(fmtDate(toDate(x.date)))}</small></div><strong>${formatRupiah(dueOf(x))}</strong></div>`).join('') : '<p class="counts-note">Tidak ada piutang.</p>');
   }
 
   // ---------- Aktivitas terakhir ----------
@@ -1878,13 +1964,14 @@ return {
   }
   function activityHtml(rows) {
     if (!rows.length) return group('🕒 Aktivitas terakhir', tile('Belum ada', 'Belum pernah mencatat', '', true));
-    return group('🕒 Aktivitas terakhir', rows.map((r) => {
+    const lines = rows.map((r, i) => {
       const at = new Date(r.updated_at), created = parseInt(r.id, 10);
       const edited = created > 1e12 && at.getTime() - created > 120000;
       const when = at.toLocaleString('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
       const date = r.data && r.data.date ? ' · untuk tanggal ' + fmtDate(toDate(r.data.date)) : '';
-      return `<div class="stat wide"><strong style="font-size:13px">${escapeHtml(activityText(r))}</strong><small>${escapeHtml((edited ? 'Diubah ' : 'Dicatat ') + when + date)}</small></div>`;
-    }).join(''));
+      return `<div class="line"${i > 2 ? ' data-extra hidden' : ''}><div>${escapeHtml(activityText(r))}<small>${escapeHtml((edited ? 'Diubah ' : 'Dicatat ') + when + date)}</small></div></div>`;
+    }).join('');
+    return '<h3 class="stat-title">🕒 Aktivitas terakhir</h3>' + lines + (rows.length > 3 ? '<button type="button" class="more" data-more>Lihat semua</button>' : '');
   }
   async function loadActivity(uid) {
     const box = $('#modal-activity');
@@ -1894,7 +1981,7 @@ return {
       if (PREVIEW_MODE) {
         const { records } = previewDetail(uid);
         rows = Object.entries(records).flatMap(([coll, list]) => list.map((x) => ({ coll, id: x.id, data: x, updated_at: toDate(x.date).toISOString() })))
-          .sort((a, b) => b.updated_at.localeCompare(a.updated_at)).slice(0, 5);
+          .sort((a, b) => b.updated_at.localeCompare(a.updated_at)).slice(0, 20);
       } else rows = await Services.puyuhku.recentActivity(uid);
       if (detailUid === uid) box.innerHTML = activityHtml(rows);
     } catch (e) {
@@ -1905,12 +1992,17 @@ return {
   async function loadDetail(uid) {
     detailUid = uid;
     loadActivity(uid);
+    detailRecords = null;
+    $('#modal-alerts').innerHTML = '';
     const boxes = [$('#modal-kandang'), $('#modal-money')];
     boxes.forEach((b) => { b.innerHTML = '<p class="counts-note">Memuat data…</p>'; });
     try {
       const { records, settings } = PREVIEW_MODE ? previewDetail(uid) : await Services.puyuhku.userDetail(uid);
       if (detailUid !== uid) return;
-      boxes[0].innerHTML = kandangHtml(kandangSummary(records, settings));
+      const k = kandangSummary(records, settings);
+      $('#modal-alerts').innerHTML = alertsHtml(users.find((u) => u.id === uid), records, k);
+      boxes[0].innerHTML = kandangHtml(k) + trendHtml(records);
+      detailRecords = records;
       boxes[1].innerHTML = moneyHtml(records);
     } catch (e) {
       if (detailUid !== uid) return;
@@ -1939,15 +2031,14 @@ return {
     if (!u) return;
     btn.disabled = true; st.textContent = 'Menyimpan…';
     try {
-      const saved = PREVIEW_MODE
-        ? ($('#note-text').value.trim() || $('#note-tag').value
-          ? { user_id: u.id, note: $('#note-text').value.trim(), tag: $('#note-tag').value, updated_at: new Date().toISOString() }
-          : null)
-        : await Services.puyuhku.saveNote(u.id, { note: $('#note-text').value, tag: $('#note-tag').value });
-      if (saved) notes[u.id] = saved; else delete notes[u.id];
-      u.note = saved ? saved.note : ''; u.tag = saved ? saved.tag : '';
-      st.textContent = saved ? 'Tersimpan' : 'Catatan dihapus';
-      renderAll();
+      const fresh = $('#note-text').value.trim(), list = noteEntries(u.note);
+      // Catatan lama tanpa tanggal diberi tanggal terakhir diubah, supaya tidak tergabung dengan catatan baru.
+      list.forEach((x, i) => { if (!/^\[\d{4}-\d{2}-\d{2}\] /.test(x)) list[i] = `[${String((notes[u.id] && notes[u.id].updated_at) || new Date().toISOString()).slice(0, 10)}] ${x}`; });
+      if (fresh) list.unshift(`[${isoDay(0)}] ${fresh}`);
+      // Batas simpan 2000 karakter: kalau penuh, minta hapus dulu supaya catatan lama tidak hilang diam-diam.
+      const text = list.join('\n');
+      if (text.length > 2000) st.textContent = 'Catatan penuh. Hapus catatan lama dulu.';
+      else { await storeNote(u, text, $('#note-tag').value); $('#note-text').value = ''; st.textContent = 'Tersimpan'; }
     } catch (e) { st.textContent = 'Gagal menyimpan: ' + ((e && e.message) || 'kesalahan'); }
     btn.disabled = false;
   });
