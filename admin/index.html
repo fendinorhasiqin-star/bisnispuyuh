@@ -1007,10 +1007,10 @@ window.Services = window.Services || {};
     throw new Error(detail || error.message);
   };
 
-  // 10 catatan yang paling baru disimpan oleh satu pengguna.
+  // 5 catatan yang paling baru disimpan oleh satu pengguna.
   service.recentActivity = async (uid) => {
     const { data, error } = await sb.from("records").select("coll,id,data,updated_at")
-      .eq("user_id", uid).neq("coll", "meta").order("updated_at", { ascending: false }).limit(10);
+      .eq("user_id", uid).neq("coll", "meta").order("updated_at", { ascending: false }).limit(5);
     if (error) throw error;
     return data || [];
   };
@@ -1894,7 +1894,7 @@ return {
       if (PREVIEW_MODE) {
         const { records } = previewDetail(uid);
         rows = Object.entries(records).flatMap(([coll, list]) => list.map((x) => ({ coll, id: x.id, data: x, updated_at: toDate(x.date).toISOString() })))
-          .sort((a, b) => b.updated_at.localeCompare(a.updated_at)).slice(0, 10);
+          .sort((a, b) => b.updated_at.localeCompare(a.updated_at)).slice(0, 5);
       } else rows = await Services.puyuhku.recentActivity(uid);
       if (detailUid === uid) box.innerHTML = activityHtml(rows);
     } catch (e) {
