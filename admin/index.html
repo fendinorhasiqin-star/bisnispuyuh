@@ -480,13 +480,14 @@ tbody td{color:#465243;border-color:#e1e6df}
             <section class="panel status-panel"><div class="panel-heading"><div><h2>Status aplikasi</h2><p>Kondisi sambungan saat ini</p></div><span class="live-dot wait" id="live-dot">● Memeriksa</span></div><div class="status-hero"><div class="status-graphic"><span>🐦</span><i></i></div><div><strong>KandangPuyuh</strong><span>aplikasi utama</span></div></div><div class="status-list" id="status-list"></div><button class="text-link" id="btn-reload" type="button">Muat ulang data <span>↻</span></button></section>
           </div>
 
+          <section class="panel" style="margin-bottom:17px;padding:16px"><div class="panel-heading" style="padding:0"><div><h2>Peternakan perlu perhatian</h2><p>Pakan menipis, panen turun, kematian tinggi, atau piutang lama</p></div></div><div id="watch-list" aria-live="polite"></div></section>
           <section class="panel users-panel"><div class="panel-heading"><div><h2>Pengguna terbaru</h2><p>Pengguna yang baru bergabung di KandangPuyuh</p></div><a class="text-link" href="#users">Lihat semua <span>→</span></a></div><div class="table-wrap"><table class="cardtable cardtable-users"><thead><tr><th>PENGGUNA</th><th>WHATSAPP</th><th>NAMA PETERNAKAN</th><th>TANGGAL BERGABUNG</th><th>STATUS</th><th></th></tr></thead><tbody id="recent-users"></tbody></table></div></section>
           <footer class="footer"><span>© 2026 KandangPuyuh</span><span>Panel administrasi <i>·</i> v1.1</span></footer>
         </section>
 
         <section class="page" data-page="users" hidden>
           <div class="page-heading"><div><div class="eyebrow">KANDANGPUYUH.COM <span>·</span> PENGELOLAAN</div><h1>Pengguna</h1><p>Kelola dan pantau akun pengguna KandangPuyuh.</p></div><span class="date-chip">♙ <span id="user-total">0</span> pengguna</span></div>
-          <section class="panel users-panel full-users"><div class="panel-heading user-toolbar"><div><h2>Semua pengguna</h2><p>Daftar akun yang terdaftar di aplikasi</p></div><label class="search-box"><span>⌕</span><input id="user-search" type="search" placeholder="Cari nama, email, atau nomor" /></label><select class="select-chip" id="user-filter" aria-label="Filter pengguna"><option value="all">Semua pengguna</option><option value="active">Aktif</option><option value="idle">Tidak aktif 5+ hari</option><option value="idle30">Tidak aktif 30+ hari</option><option value="never">Belum pernah mencatat</option><option value="noted">Punya catatan admin</option><option value="followup">Perlu follow-up</option></select><select class="select-chip" id="user-sort" aria-label="Urutkan pengguna"><option value="joined_desc">Terbaru bergabung</option><option value="joined_asc">Paling lama bergabung</option><option value="last_desc">Aktivitas terakhir</option><option value="count_desc">Paling banyak catatan</option><option value="name_asc">Nama A–Z</option></select></div><div class="table-wrap"><table class="cardtable cardtable-users"><thead><tr><th>PENGGUNA</th><th>WHATSAPP</th><th>NAMA PETERNAKAN</th><th>TANGGAL BERGABUNG</th><th>STATUS</th><th></th></tr></thead><tbody id="all-users"></tbody></table></div><div class="table-foot" id="table-foot"></div></section>
+          <section class="panel users-panel full-users"><div class="panel-heading user-toolbar"><div><h2>Semua pengguna</h2><p>Daftar akun yang terdaftar di aplikasi</p></div><label class="search-box"><span>⌕</span><input id="user-search" type="search" placeholder="Cari nama, email, atau nomor" /></label><button class="button button-secondary" id="export-csv" type="button">Unduh CSV</button><select class="select-chip" id="user-filter" aria-label="Filter pengguna"><option value="all">Semua pengguna</option><option value="active">Aktif</option><option value="idle">Tidak aktif 5+ hari</option><option value="idle30">Tidak aktif 30+ hari</option><option value="never">Belum pernah mencatat</option><option value="noted">Punya catatan admin</option><option value="followup">Perlu follow-up</option></select><select class="select-chip" id="user-sort" aria-label="Urutkan pengguna"><option value="joined_desc">Terbaru bergabung</option><option value="joined_asc">Paling lama bergabung</option><option value="last_desc">Aktivitas terakhir</option><option value="count_desc">Paling banyak catatan</option><option value="name_asc">Nama A–Z</option></select></div><div class="table-wrap"><table class="cardtable cardtable-users"><thead><tr><th>PENGGUNA</th><th>WHATSAPP</th><th>NAMA PETERNAKAN</th><th>TANGGAL BERGABUNG</th><th>STATUS</th><th></th></tr></thead><tbody id="all-users"></tbody></table></div><div class="table-foot" id="table-foot"></div></section>
           <footer class="footer"><span>© 2026 KandangPuyuh</span><span>Panel administrasi <i>·</i> v1.1</span></footer>
         </section>
 
@@ -494,6 +495,7 @@ tbody td{color:#465243;border-color:#e1e6df}
           <div class="page-heading"><div><div class="eyebrow">KANDANGPUYUH.COM <span>·</span> ANALITIK</div><h1>Laporan</h1><p>Ringkasan performa dan aktivitas pengguna aplikasi.</p></div><span class="date-chip">◷ <span id="report-month-label"></span></span></div>
           <div class="report-cards"><article class="report-card"><span>Total pengguna</span><strong id="r-total">–</strong><small id="r-total-sub">Semua akun terdaftar</small></article><article class="report-card"><span>Pengguna aktif</span><strong id="r-active">–</strong><small id="r-active-sub">Mencatat dalam 5 hari terakhir</small></article><article class="report-card"><span>Pendaftaran bulan ini</span><strong id="r-new">–</strong><small id="r-new-sub">Bulan berjalan</small></article></div>
           <section class="panel" id="farm-report" style="margin-bottom:17px;padding:16px"><div class="panel-heading" style="padding:0"><div><h2>Seluruh peternakan</h2><p>Gabungan catatan semua pengguna</p></div></div><div id="farm-totals" aria-live="polite"></div></section>
+          <section class="panel" style="margin-bottom:17px;padding:16px"><div class="panel-heading" style="padding:0"><div><h2>Riwayat tindakan admin</h2><p>Tersimpan di perangkat ini saja</p></div></div><div id="admin-log"></div></section>
           <section class="panel report-note"><div class="report-note-icon">✦</div><div><h2 id="r-note-title">Ringkasan pengguna</h2><p id="r-note-text">Memuat data…</p></div></section>
           <section class="panel users-panel"><div class="panel-heading"><div><h2>Pendaftaran terbaru</h2><p>10 pengguna yang terakhir bergabung</p></div></div><div class="table-wrap"><table class="cardtable cardtable-users"><thead><tr><th>PENGGUNA</th><th>WHATSAPP</th><th>NAMA PETERNAKAN</th><th>TANGGAL BERGABUNG</th><th>STATUS</th><th></th></tr></thead><tbody id="report-users"></tbody></table></div></section>
           <footer class="footer"><span>© 2026 KandangPuyuh</span><span>Panel administrasi <i>·</i> v1.1</span></footer>
@@ -503,6 +505,7 @@ tbody td{color:#465243;border-color:#e1e6df}
           <div class="page-heading"><div><div class="eyebrow">KANDANGPUYUH.COM <span>·</span> PASAR</div><h1>Harga jual pengguna</h1><p>Harga telur per kg yang dicatat pengguna saat menjual.</p></div><select class="select-chip" id="price-range" aria-label="Periode"><option value="30">30 hari terakhir</option><option value="90">90 hari terakhir</option><option value="0">Semua waktu</option></select></div>
           <div class="alert-banner" id="sell-alert" hidden></div>
           <div class="metric-grid prices-summary"><article class="metric-card"><div class="metric-top"><span>RATA-RATA HARGA JUAL</span></div><strong id="s-avg" style="display:block;font:700 24px Manrope,sans-serif;margin-top:14px">–</strong><small id="s-avg-foot" style="display:block;color:var(--muted);font-size:11px;margin-top:6px"></small></article><article class="metric-card"><div class="metric-top"><span>HARGA ACUAN PASAR</span></div><strong id="s-ref" style="display:block;font:700 24px Manrope,sans-serif;margin-top:14px">–</strong><small id="s-ref-foot" style="display:block;color:var(--muted);font-size:11px;margin-top:6px"></small></article><article class="metric-card"><div class="metric-top"><span>KISARAN HARGA</span></div><strong id="s-range" style="display:block;font:700 24px Manrope,sans-serif;margin-top:14px">–</strong><small id="s-range-foot" style="display:block;color:var(--muted);font-size:11px;margin-top:6px"></small></article><article class="metric-card"><div class="metric-top"><span>TRANSAKSI</span></div><strong id="s-count" style="display:block;font:700 24px Manrope,sans-serif;margin-top:14px">–</strong><small id="s-count-foot" style="display:block;color:var(--muted);font-size:11px;margin-top:6px"></small></article></div>
+          <section class="panel" style="margin-bottom:17px;padding:16px"><div class="panel-heading" style="padding:0"><div><h2>Riwayat harga acuan</h2><p>12 perubahan terakhir</p></div></div><div id="price-history"></div></section>
           <section class="panel price-trend-panel"><div class="panel-heading"><div><h2>Rata-rata harga jual per bulan</h2><p>Tertimbang menurut kg terjual</p></div></div><div id="sell-trend" class="price-trend"></div></section>
           <section class="panel users-panel" style="margin-top:17px"><div class="panel-heading"><div><h2>Harga jual per pengguna</h2><p>Diurutkan dari transaksi terbanyak</p></div></div><div class="table-wrap"><table class="cardtable cardtable-sell"><thead><tr><th>PENGGUNA</th><th>TRANSAKSI</th><th>KG TERJUAL</th><th>RATA-RATA /KG</th><th>TERENDAH – TERTINGGI</th><th>HARGA TERAKHIR</th></tr></thead><tbody id="sell-users"></tbody></table></div></section>
           <footer class="footer"><span>© 2026 KandangPuyuh</span><span>Panel administrasi <i>·</i> v1.2</span></footer>
@@ -562,6 +565,7 @@ tbody td{color:#465243;border-color:#e1e6df}
       <div class="drawer-pane" data-pane="profile" hidden>
         <div class="modal-details"><div><span>WhatsApp</span><strong id="modal-whatsapp"></strong></div><div><span>Nama peternakan</span><strong id="modal-farm"></strong></div><div><span>ID pengguna</span><strong id="modal-id"></strong></div><div><span>Tanggal bergabung</span><strong id="modal-date"></strong></div></div>
         <button class="button button-secondary finance-button" id="copy-id" type="button">Salin ID pengguna</button>
+        <button class="button button-secondary finance-button" id="backup-user" type="button">Unduh cadangan data</button>
         <p class="counts-note" id="modal-counts"></p>
       </div>
       <div class="drawer-pane" data-pane="notes" hidden><div class="note-box" style="margin:14px 0 4px;text-align:left"><label style="font-size:11px;font-weight:700;color:#737e70">Catatan admin <span style="font-weight:400">· hanya terlihat admin</span></label><select class="select-chip" id="note-tag" style="width:100%;margin:6px 0"><option value="">Tanpa label</option><option value="followup">Perlu follow-up</option><option value="issue">Ada masalah / komplain</option><option value="lead">Calon pelanggan berbayar</option><option value="big">Peternak besar</option><option value="contacted">Sudah dihubungi</option></select><textarea id="note-text" maxlength="500" rows="3" placeholder="Tulis catatan baru…" style="width:100%;border:1px solid #cbd5c8;border-radius:10px;padding:10px;font:inherit"></textarea><div style="display:flex;align-items:center;gap:10px;margin-top:6px"><button class="button button-secondary" id="note-save" type="button">Simpan</button><small id="note-status" style="color:var(--muted);font-size:11px;line-height:1.4"></small></div></div><div id="note-history"></div></div>
@@ -951,18 +955,15 @@ window.Services = window.Services || {};
       note: note || null,
       updated_at: new Date().toISOString(),
     };
-    const query = current
-      ? sb.from("market_prices").update(values).eq("id", current.id)
-      : sb.from("market_prices").insert(values);
-    const { data, error } = await query
-      .select("id,item,price_per_kg,region,note,updated_at")
-      .single();
+    const cols = "id,item,price_per_kg,region,note,updated_at";
+    let { data, error } = await sb.from("market_prices").insert(values).select(cols).single();
+    if (error && current) ({ data, error } = await sb.from("market_prices").update(values).eq("id", current.id).select(cols).single());
     if (error) throw error;
     return data;
   };
 
   // Isi satu jenis catatan milik satu user, misalnya coll = "expenses" (maksimal 2000)
-  service.listSub = async (uid, name, max = 2000) => {
+  service.listSub = async (uid, name, max = Infinity) => {
     const rows = await fetchAll(
       () => sb.from("records").select("id,data").eq("user_id", uid).eq("coll", name).order("id"),
       max
@@ -974,7 +975,7 @@ window.Services = window.Services || {};
   service.userDetail = async (uid) => {
     const names = ["production", "sales", "expenses", "damaged", "deaths", "restocks", "incomes"];
     const [lists, meta] = await Promise.all([
-      Promise.all(names.map((n) => service.listSub(uid, n, 20000))),
+      Promise.all(names.map((n) => service.listSub(uid, n))),
       sb.from("records").select("data").eq("user_id", uid).eq("coll", "meta").eq("id", "settings").maybeSingle(),
     ]);
     if (meta.error) throw meta.error;
@@ -987,7 +988,7 @@ window.Services = window.Services || {};
   service.lastActivity = async () => {
     const rows = await fetchAll(
       () => sb.from("records").select("user_id,updated_at").neq("coll", "meta").order("updated_at", { ascending: false }).order("user_id"),
-      5000
+      Infinity
     );
     const map = {};
     rows.forEach((r) => { if (r.updated_at && !map[r.user_id]) map[r.user_id] = r.updated_at; });
@@ -998,7 +999,7 @@ window.Services = window.Services || {};
   service.listAllSales = async () => {
     const rows = await fetchAll(
       () => sb.from("records").select("user_id,id,data").eq("coll", "sales").order("user_id").order("id"),
-      20000
+      Infinity
     );
     return rows.map((r) => ({ ...(r.data || {}), id: r.id, user_id: r.user_id }));
   };
@@ -1023,6 +1024,17 @@ window.Services = window.Services || {};
   service.recentActivity = async (uid) => {
     const { data, error } = await sb.from("records").select("coll,id,data,updated_at")
       .eq("user_id", uid).neq("coll", "meta").order("updated_at", { ascending: false }).limit(20);
+    if (error) throw error;
+    return data || [];
+  };
+
+  service.exportUser = (uid) => fetchAll(
+    () => sb.from("records").select("coll,id,data,updated_at").eq("user_id", uid).order("coll").order("id"),
+    Infinity
+  );
+  service.priceHistory = async () => {
+    const { data, error } = await sb.from("market_prices").select("price_per_kg,region,note,updated_at")
+      .eq("item", "telur_puyuh").order("updated_at", { ascending: false }).limit(12);
     if (error) throw error;
     return data || [];
   };
@@ -1270,6 +1282,7 @@ return {
     return list.length ? list.map(userRow).join('') : emptyRow(emptyText);
   }
 
+  let shownUsers = [];
   function renderUsers() {
     const q = query.trim().toLowerCase();
     const fv = $('#user-filter').value, sv = $('#user-sort').value;
@@ -1292,6 +1305,7 @@ return {
       name_asc: (a, b) => a.name.localeCompare(b.name, 'id'),
     };
     const filtered = users.filter((u) => okF(u) && `${u.name} ${u.email} ${u.whatsapp} ${u.farm} ${u.note || ''}`.toLowerCase().includes(q)).sort(sorters[sv] || sorters.joined_desc);
+    shownUsers = filtered;
     $('#all-users').innerHTML = rowsOf(filtered, 'Tidak ada pengguna yang cocok dengan pencarian atau filter.');
     $('#table-foot').textContent = loaded && !loadError ? `Menampilkan ${filtered.length} dari ${users.length} pengguna` : '';
     $('#user-total').textContent = loaded && !loadError ? users.length : 0;
@@ -1513,7 +1527,31 @@ return {
     } catch (e) { farmsError = e; }
     farmsLoading = false; renderFarms();
   }
+  let watchAll = false;
+  function renderWatch() {
+    const box = $('#watch-list');
+    if (farmsError) { box.innerHTML = `<p class="counts-note">${describeError(farmsError)} <button class="view-button" type="button" id="farms-retry">Coba lagi</button></p>`; return; }
+    if (!farms) { box.innerHTML = '<p class="counts-note">Memuat data…</p>'; return; }
+    const list = [];
+    users.forEach((u) => {
+      const f = farms[u.id];
+      if (!f || u.state === 'never') return;
+      try {
+        const w = alertList(u, f.records, kandangSummary(f.records, f.settings));
+        // "Tidak mencatat" saja sudah ada di filter Pengguna; di sini hanya yang punya masalah kandang atau uang.
+        if (w.some((t) => !/mencatat/.test(t))) list.push({ u, w });
+      } catch (e) { /* data rusak: lewati */ }
+    });
+    list.sort((a, b) => b.w.length - a.w.length);
+    box.innerHTML = list.length
+      ? list.slice(0, watchAll ? list.length : 5).map(({ u, w }) => `<div class="line"><div><strong>${escapeHtml(u.farm || u.name)}</strong><small>${w.map(escapeHtml).join('<br>')}</small></div><button type="button" class="view-button" data-user-id="${escapeHtml(u.id)}">Detail</button></div>`).join('') +
+        (!watchAll && list.length > 5 ? `<button type="button" class="more" id="watch-more">Lihat semua (${list.length})</button>` : '')
+      : '<p class="counts-note">Tidak ada peternakan yang perlu perhatian.</p>';
+  }
+  $('#watch-list').addEventListener('click', (e) => { if (e.target.closest('#watch-more')) { watchAll = true; renderWatch(); } });
+
   function renderFarms() {
+    renderWatch();
     const box = $('#farm-totals');
     if (farmsError) { box.innerHTML = `<p class="counts-note">${describeError(farmsError)} <button class="view-button" type="button" id="farms-retry">Coba lagi</button></p>`; return; }
     if (!farms) { box.innerHTML = '<p class="counts-note">Memuat data…</p>'; return; }
@@ -1581,6 +1619,55 @@ return {
     } catch (e) { st.textContent = 'Gagal: ' + e.message; }
     btn.disabled = false;
   });
+
+  // ---------- Unduhan ----------
+  function download(name, text, type) {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([text], { type }));
+    a.download = name;
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+  const stamp = () => new Date().toLocaleDateString('en-CA');
+  // Awalan ' mencegah isian pengguna dijalankan sebagai rumus di Excel.
+  const cell = (v) => { let t = String(v ?? ''); if (/^[=+\-@\t\r]/.test(t)) t = "'" + t; return '"' + t.replace(/"/g, '""') + '"'; };
+  $('#export-csv').addEventListener('click', () => {
+    if (!shownUsers.length) return;
+    const STATE = { active: 'Aktif', idle: 'Tidak aktif', never: 'Belum aktif' };
+    const rows = [['Nama', 'Email', 'WhatsApp', 'Peternakan', 'Bergabung', 'Aktivitas terakhir', 'Status', 'Label', 'Jumlah catatan']]
+      .concat(shownUsers.map((u) => [u.name, u.email, u.whatsapp, u.farm, u.joined ? u.joined.toLocaleDateString('en-CA') : '', u.last ? u.last.toLocaleDateString('en-CA') : '', STATE[u.state], TAGS[u.tag] || '', u.total]));
+    download(`pengguna-${stamp()}.csv`, '\ufeff' + rows.map((r) => r.map(cell).join(',')).join('\r\n'), 'text/csv;charset=utf-8');
+    Log.add('ekspor_csv', `${shownUsers.length} pengguna`);
+  });
+  $('#backup-user').addEventListener('click', async () => {
+    const uid = noteUid, u = users.find((x) => x.id === uid), btn = $('#backup-user');
+    btn.disabled = true; btn.textContent = 'Menyiapkan…';
+    try {
+      const records = PREVIEW_MODE ? previewDetail(uid) : await Services.puyuhku.exportUser(uid);
+      download(`cadangan-${String(u.farm || u.name).replace(/[^\w-]+/g, '-')}-${stamp()}.json`, JSON.stringify({ userId: uid, email: u.email, exportedAt: new Date().toISOString(), records }, null, 2), 'application/json');
+      Log.add('cadangan_data', u.email || uid);
+      btn.textContent = 'Cadangan diunduh';
+    } catch (e) { btn.textContent = 'Gagal, coba lagi'; }
+    btn.disabled = false;
+  });
+
+  // ---------- Riwayat harga dan tindakan ----------
+  async function loadPriceHistory() {
+    const box = $('#price-history');
+    try {
+      const rows = PREVIEW_MODE ? (market ? [market] : []) : await Services.puyuhku.priceHistory();
+      box.innerHTML = rows.length
+        ? rows.map((r) => `<div class="line"><div>${escapeHtml(r.region || '-')}<small>${escapeHtml(fmtDate(toDate(r.updated_at)))}${r.note ? ' · ' + escapeHtml(r.note) : ''}</small></div><strong>${formatRupiah(num(r.price_per_kg))}</strong></div>`).join('')
+        : '<p class="counts-note">Belum ada harga acuan.</p>';
+    } catch (e) { box.innerHTML = `<p class="counts-note">${describeError(e)}</p>`; }
+  }
+  function renderLog() {
+    const LABEL = { login: 'Masuk', logout: 'Keluar', login_ditolak: 'Login ditolak', login_gagal: 'Login gagal', kirim_notifikasi: 'Kirim notifikasi', ubah_harga: 'Ubah harga', ekspor_csv: 'Unduh CSV', cadangan_data: 'Unduh cadangan' };
+    const rows = (typeof Log === 'undefined' ? [] : Log.all()).filter((x) => LABEL[x.action]).slice(0, 15);
+    $('#admin-log').innerHTML = rows.length
+      ? rows.map((x) => `<div class="line"><div>${LABEL[x.action]}<small>${escapeHtml(x.detail)} · ${escapeHtml(new Date(x.time).toLocaleString('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }))}</small></div></div>`).join('')
+      : '<p class="counts-note">Belum ada tindakan.</p>';
+  }
 
   // ---------- Router ----------
   // ---------- Harga jual pengguna ----------
@@ -1654,8 +1741,9 @@ return {
     document.querySelectorAll('[data-bottom]').forEach((a) => a.classList.toggle('on', a.dataset.bottom === page));
     const bottomNav = $('#bottom-nav');
     if (bottomNav) bottomNav.hidden = page === 'user-finance';
-    if (page === 'prices') loadSales();
-    if (page === 'reports') loadFarms();
+    if (page === 'prices') { loadSales(); loadPriceHistory(); }
+    if (page === 'reports' || page === 'dashboard') loadFarms();
+    if (page === 'reports') renderLog();
     $('#sidebar').classList.remove('open');
     if (scroll) window.scrollTo(0, 0);
     restoreUser();
@@ -1766,13 +1854,17 @@ return {
       if (PREVIEW_MODE) {
         market = { price_per_kg: pricePerKg, region, note: $('#price-note').value.trim(), updated_at: new Date().toISOString() };
         renderSales();
+        loadPriceHistory();
       } else {
-        await Services.puyuhku.updateMarketPrice({
+        market = await Services.puyuhku.updateMarketPrice({
           pricePerKg,
           region,
           note: $('#price-note').value.trim(),
         });
+        if (sales) renderSales();
+        loadPriceHistory();
       }
+      Log.add('ubah_harga', `${formatRupiah(pricePerKg)} ${region}`);
       priceError.hidden = false;
       priceError.className = 'counts-note';
       priceError.textContent = PREVIEW_MODE
@@ -1899,7 +1991,7 @@ return {
   const harvestKg = (x) => Math.max(0, num(x.kg ?? x.qty) - num(x.damagedKg));
   const dueOf = (x) => Math.max(0, num(x.total) - (Array.isArray(x.payments) ? x.payments : [{ amount: x.total }]).reduce((a, p) => a + num(p && p.amount), 0));
 
-  function alertsHtml(u, d, k) {
+  function alertList(u, d, k) {
     const out = [];
     if (u && u.state === 'never') out.push('Belum pernah mencatat apa pun.');
     else if (u && u.state === 'idle') out.push(u.last ? `Tidak mencatat selama ${daysSince(u.last)} hari.` : 'Sudah lama tidak mencatat.');
@@ -1911,6 +2003,10 @@ return {
     if (dead > 0 && k.pop > 0 && dead / (k.pop + dead) > 0.01) out.push(`Kematian tinggi: ${angka(dead)} ekor dalam 7 hari.`);
     const late = (d.sales || []).filter((x) => x.date < isoDay(30)).reduce((a, x) => a + dueOf(x), 0);
     if (late > 0) out.push(`Piutang lewat 30 hari: ${formatRupiah(late)}.`);
+    return out;
+  }
+  function alertsHtml(u, d, k) {
+    const out = alertList(u, d, k);
     return out.length ? '<h3 class="stat-title">⚠️ Perlu perhatian</h3>' + out.map((t) => `<div class="warn">${escapeHtml(t)}</div>`).join('') : '';
   }
 
