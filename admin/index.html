@@ -410,6 +410,7 @@ tbody td{color:#465243;border-color:#e1e6df}
 .dh-actions{display:flex;gap:8px;margin-top:10px}.dh-actions .button{flex:1;justify-content:center;min-height:40px}.dh-actions [hidden]{display:none}
 #note-save{white-space:nowrap;flex-shrink:0}
 #finance-link{margin-top:14px}
+#analysis-body{max-width:640px}#analysis-body .warn{line-height:1.6}#analysis-body .stat small{font-size:13px;line-height:1.7}
 .warn{border:1px solid #f0cfcb;background:#fbece8;color:#8f2f28;border-radius:12px;padding:10px 12px;margin-bottom:6px;font-size:13px}
 .line{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}.line small{display:block;color:var(--muted);font-size:11px}
 .bars{display:flex;align-items:flex-end;gap:8px;height:130px;border:1px solid var(--line);border-radius:12px;padding:10px}.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:10px;color:var(--muted)}.bars i{display:block;width:100%;background:var(--green);border-radius:5px 5px 0 0;margin:3px 0}
@@ -511,6 +512,12 @@ tbody td{color:#465243;border-color:#e1e6df}
           <footer class="footer"><span>© 2026 KandangPuyuh</span><span>Panel administrasi <i>·</i> v1.2</span></footer>
         </section>
 
+        <section class="page" data-page="analysis" hidden>
+          <div class="page-heading"><div><div class="eyebrow">KANDANGPUYUH.COM <span>·</span> ANALISA PETERNAKAN</div><h1>Analisa</h1><p>Hasil laporan <strong id="analysis-user-name">pengguna</strong> dan kemungkinan penyebabnya.</p></div><select class="select-chip" id="analysis-days" aria-label="Periode analisa"><option value="7">7 hari vs 7 hari sebelumnya</option><option value="14">14 hari vs 14 hari sebelumnya</option><option value="30">30 hari vs 30 hari sebelumnya</option></select></div>
+          <div id="analysis-body" aria-live="polite"></div>
+          <footer class="footer"><span>© 2026 KandangPuyuh</span><span>Panel administrasi <i>·</i> v1.1</span></footer>
+        </section>
+
         <section class="page" data-page="user-finance" hidden>
           <div class="page-heading"><div><div class="eyebrow">KANDANGPUYUH.COM <span>·</span> LAPORAN PER PENGGUNA</div><h1>Laporan keuangan</h1><p>Rincian transaksi dan saldo untuk <strong id="finance-user-name">pengguna</strong>.</p></div><a class="button button-secondary" href="#users">← Kembali ke pengguna</a></div>
           <section class="finance-user panel"><div class="user-avatar large" id="finance-avatar">A</div><div><strong id="finance-farm">Nama peternakan</strong><span id="finance-user-meta"></span></div><span class="date-chip" id="finance-joined"></span></section>
@@ -558,7 +565,7 @@ tbody td{color:#465243;border-color:#e1e6df}
     <section class="user-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
       <div class="drawer-head">
         <div class="dh-row"><button class="modal-close modal-back dh-back" id="modal-close" type="button" aria-label="Kembali">‹</button><div class="user-avatar large" id="modal-avatar">A</div><div class="dh-name"><h2 id="modal-title">Nama pengguna</h2><p id="modal-email"></p><div class="dh-status"><span class="status-badge" id="modal-status">Aktif</span><small id="modal-last"></small></div></div></div>
-        <div class="dh-actions"><a class="button button-primary" id="modal-wa" target="_blank" rel="noopener noreferrer" hidden>WhatsApp</a><button class="button button-secondary" id="modal-push" type="button">Kirim notifikasi</button></div>
+        <div class="dh-actions"><a class="button button-primary" id="modal-wa" target="_blank" rel="noopener noreferrer" hidden>WhatsApp</a><button class="button button-secondary" id="modal-push" type="button">Kirim notifikasi</button><button class="button button-secondary" id="modal-analysis" type="button">📊 Analisa</button></div>
         <div class="drawer-tabs" role="tablist"><button type="button" class="on" data-tab="summary">Kandang</button><button type="button" data-tab="finance">Keuangan</button><button type="button" data-tab="profile">Profil</button><button type="button" data-tab="notes" id="tab-notes">Catatan</button></div>
       </div>
       <div class="drawer-pane" data-pane="summary"><div id="modal-alerts" aria-live="polite"></div><div id="modal-activity" aria-live="polite"></div><div id="modal-kandang" aria-live="polite"></div></div>
@@ -1113,6 +1120,8 @@ return {
   lastHarvest: panen[panen.length - 1] || '',
   eggWeightG: Number(settings.eggWeightG) || 1000 / 90,
   feed, sackKg: sackKg(), feedTypes: types && types.rows ? types.rows : [],
+  // Dipakai halaman Analisa.
+  popAt: (d) => Math.max(0, populationAt(d)), youngAt, popBase: populationBaseDate(), feedLog: feedBatches().L,
 };
 }
   </script>
@@ -1721,7 +1730,7 @@ return {
     body.innerHTML = list.length ? list.map((r) => `<tr><td><strong>${escapeHtml(r.name)}</strong></td><td data-label="Transaksi">${r.n}</td><td data-label="Kg terjual">${r.kg.toLocaleString('id-ID', { maximumFractionDigits: 1 })}</td><td data-label="Rata-rata /kg"><b>${formatRupiah(r.avg)}</b>${ref ? `<div class="muted-cell" style="font-size:11px">${r.avg >= ref ? '+' : '–'}${formatRupiah(Math.abs(r.avg - ref))} dari acuan</div>` : ''}</td><td data-label="Terendah – tertinggi">${formatRupiah(r.lo)} – ${formatRupiah(r.hi)}</td><td data-label="Harga terakhir">${formatRupiah(r.last.p)}<div class="muted-cell" style="font-size:11px">${fmtDate(r.last.d)}</div></td></tr>`).join('') : emptyRow('Belum ada penjualan pada periode ini.');
   }
 
-  const pageNames = { dashboard: 'Ringkasan', users: 'Pengguna', reports: 'Laporan', prices: 'Harga jual', 'user-finance': 'Laporan keuangan' };
+  const pageNames = { dashboard: 'Ringkasan', users: 'Pengguna', reports: 'Laporan', prices: 'Harga jual', 'user-finance': 'Laporan keuangan', analysis: 'Analisa' };
   function route(scroll) {
     if (appView.hidden) return;
     const [requested, uid] = location.hash.slice(1).split('/');
@@ -1735,12 +1744,18 @@ return {
       if (uid && uid !== financeUid) { financeUid = uid; financeMonth = 'all'; }
       if (loaded && uid) { renderFinance(); loadFinance(uid); }
     }
+    if (requested === 'analysis') {
+      if (loaded && !users.some((u) => u.id === uid)) { goReplace('#users'); return; }
+      page = 'analysis';
+      $('#user-modal').hidden = true;
+      if (loaded) loadAnalysis(uid);
+    }
     $$('[data-page]').forEach((s) => { s.hidden = s.dataset.page !== page; });
-    $$('.nav-link').forEach((a) => a.classList.toggle('active', a.getAttribute('href') === `#${page}` || (page === 'user-finance' && a.getAttribute('href') === '#users')));
+    $$('.nav-link').forEach((a) => a.classList.toggle('active', a.getAttribute('href') === `#${page}` || ((page === 'user-finance' || page === 'analysis') && a.getAttribute('href') === '#users')));
     $('#breadcrumb-page').textContent = pageNames[page];
     document.querySelectorAll('[data-bottom]').forEach((a) => a.classList.toggle('on', a.dataset.bottom === page));
     const bottomNav = $('#bottom-nav');
-    if (bottomNav) bottomNav.hidden = page === 'user-finance';
+    if (bottomNav) bottomNav.hidden = page === 'user-finance' || page === 'analysis';
     if (page === 'prices') { loadSales(); loadPriceHistory(); }
     if (page === 'reports' || page === 'dashboard') loadFarms();
     if (page === 'reports') renderLog();
@@ -2106,6 +2121,121 @@ return {
     }
   }
   modal.addEventListener('click', (e) => { if (e.target.closest('[data-detail-retry]')) loadDetail(detailUid); });
+
+  // ---------- Analisa peternakan ----------
+  // Aturan sederhana (bukan AI): bandingkan dua periode, lalu cari hal di catatan yang berubah bersamaan.
+  let analysisUid = null, analysisData = null;
+  function analyze(records, k, days) {
+    // Hari ini belum selesai, jadi periode berakhir kemarin.
+    const period = (offset) => {
+      const from = isoDay(offset + days), to = isoDay(offset + 1);
+      const dates = Array.from({ length: days }, (_, i) => isoDay(offset + 1 + i));
+      const inRange = (list) => (list || []).filter((x) => x.date >= from && x.date <= to);
+      const harvest = inRange(records.production);
+      const recorded = [...new Set(harvest.map((x) => x.date))];
+      const eggKg = harvest.reduce((a, x) => a + harvestKg(x), 0);
+      const perDay = recorded.length ? eggKg / recorded.length : null;
+      const laying = recorded.filter((d) => d >= k.popBase).map((d) => Math.max(0, k.popAt(d) - k.youngAt(d)));
+      const layAvg = laying.length ? laying.reduce((a, b) => a + b, 0) / laying.length : 0;
+      const hdp = perDay !== null && layAvg > 0 ? perDay * 1000 / k.eggWeightG / layAvg * 100 : null;
+      const deaths = inRange(records.deaths);
+      const dead = deaths.filter((x) => x.reason !== 'Afkir').reduce((a, x) => a + num(x.qty), 0);
+      const cull = deaths.filter((x) => x.reason === 'Afkir').reduce((a, x) => a + num(x.qty), 0);
+      const damaged = between(records.damaged, from, to, (x) => x.kg) + between(records.production, from, to, (x) => x.damagedKg);
+      // Konsumsi pakan hanya dari rentang yang diapit dua catatan pakan (beli / cek stok), bukan perkiraan.
+      let feedKg = 0, birdDays = 0, feedDays = 0;
+      k.feedLog.forEach((b) => {
+        if (!b.days) return;
+        dates.forEach((d) => {
+          const n = dayNumber(d) - b.s;
+          if (n < 0 || n >= b.days || d < k.popBase) return;
+          feedKg += b.used / b.days; birdDays += k.popAt(d); feedDays++;
+        });
+      });
+      const gram = feedDays >= Math.ceil(days / 2) && birdDays > 0 && feedKg > 0 ? feedKg * 1000 / birdDays : null;
+      const feedTypes = [...new Set((records.expenses || []).filter((x) => x.category === 'Pakan' && x.period === 'purchase' && x.date >= from && x.date <= to).map((x) => x.feedType).filter(Boolean))];
+      const sales = inRange(records.sales);
+      const soldKg = sales.reduce((a, x) => a + num(x.kgEquivalent ?? x.qty), 0);
+      const soldValue = sales.reduce((a, x) => a + num(x.total), 0);
+      const pop = k.popAt(to);
+      return { from, to, recorded: recorded.length, eggKg, perDay, layAvg, hdp, dead, cull, damaged, gram, feedKg, feedTypes, soldKg, soldValue, pop, popStart: k.popAt(from),
+        deadPct: pop + dead > 0 ? dead / (pop + dead) * 100 : 0, damagedPct: eggKg + damaged > 0 ? damaged / (eggKg + damaged) * 100 : 0,
+        fcr: gram !== null && perDay > 0 && feedDays > 0 ? (feedKg / feedDays) / perDay : null };
+    };
+    const now = period(0), old = period(days);
+    const change = (a, b) => (a !== null && b !== null && b > 0 ? (a / b - 1) * 100 : null);
+    const prodChange = change(now.perDay, old.perDay);
+    const causes = [], checks = [];
+    const add = (title, detail, action) => causes.push({ title, detail, action });
+    const pct = (n) => angka(n, 1) + '%';
+
+    if (now.recorded < days * 0.7) add('Catatan panen tidak lengkap', `Hanya ${now.recorded} dari ${days} hari yang ada catatan panen, jadi angka bisa meleset.`, 'Minta peternak mencatat panen setiap hari.');
+    const layChange = change(now.layAvg || null, old.layAvg || null);
+    if (layChange !== null && layChange <= -3) add('Puyuh yang bertelur berkurang', `Rata-rata dari ${angka(old.layAvg)} menjadi ${angka(now.layAvg)} ekor. Mati ${angka(now.dead)}, afkir ${angka(now.cull)} ekor pada periode ini.`, 'Tambah bibit pengganti supaya produksi kembali.');
+    if (now.dead > 0 && (now.deadPct > days / 7 || (now.dead >= 5 && now.dead > old.dead * 1.5))) add('Kematian naik atau tinggi', `${angka(now.dead)} ekor mati (${pct(now.deadPct)}), periode sebelumnya ${angka(old.dead)} ekor.`, 'Cek tanda penyakit, ventilasi, kepadatan kandang, dan air minum. Pisahkan puyuh yang lemas.');
+    const gramChange = change(now.gram, old.gram);
+    if (now.gram !== null && (now.gram < 20 || (gramChange !== null && gramChange <= -8))) add('Pakan per ekor kurang', `${angka(now.gram, 1)} g/ekor/hari${old.gram !== null ? `, sebelumnya ${angka(old.gram, 1)} g` : ''}. Puyuh petelur umumnya sekitar 20–25 g.`, 'Cek takaran pakan, pakan yang tumpah, dan apakah stok sempat habis.');
+    const empty = k.feedLog.filter((b) => b.date >= old.from && num(b.left) === 0 && b.type === 'c');
+    if (empty.length) add('Stok pakan sempat habis', `Cek stok tanggal ${empty.map((b) => fmtDate(toDate(b.date))).join(', ')} mencatat sisa 0 kg.`, 'Beli pakan sebelum stok di bawah 5 hari.');
+    const before = (records.expenses || []).filter((x) => x.category === 'Pakan' && x.period === 'purchase' && x.feedType && x.date < now.from).sort((a, b) => a.date.localeCompare(b.date)).pop();
+    const newType = now.feedTypes.filter((t) => before && t !== before.feedType);
+    if (newType.length && now.feedTypes.length === 1) add('Jenis pakan berganti', `Dari ${before.feedType} ke ${newType.join(', ')}.`, 'Ganti pakan sebaiknya bertahap (dicampur beberapa hari). Puyuh bertelur memakai pakan Layer.');
+    if (now.hdp !== null && now.hdp < 60) add('Persentase bertelur rendah', `${pct(now.hdp)} dari puyuh yang bertelur.`, 'Cek umur puyuh (di atas ±12 bulan biasanya layak afkir), protein pakan, lampu ±16 jam, dan suhu kandang.');
+    if (now.damaged > 0 && (now.damagedPct > 3 || (now.damagedPct > 1.5 && now.damaged > old.damaged * 1.5))) add(now.damagedPct > 3 ? 'Telur rusak tinggi' : 'Telur rusak naik', `${kg(now.damaged)} (${pct(now.damagedPct)}), sebelumnya ${kg(old.damaged)}.`, 'Cek alas kandang, frekuensi panen, dan kalsium pakan (cangkang tipis).');
+    const young = k.youngAt(now.to);
+    if (young > 0) checks.push(`${angka(young)} ekor belum bertelur: ikut makan, belum menambah panen.`);
+
+    if (k.feed && k.feed.days !== null && k.pop > 0 && k.feed.days <= 7) checks.push(`Stok pakan diperkirakan tinggal ${k.feed.days} hari: kalau habis, produksi bisa turun.`);
+    let summary;
+    if (now.perDay === null) summary = 'Belum ada catatan panen pada periode ini, jadi produksi belum bisa dinilai.';
+    else if (prodChange === null) summary = 'Belum ada catatan panen periode sebelumnya untuk dibandingkan.';
+    else if (prodChange <= -5) summary = `Panen per hari turun ${pct(-prodChange)}.`;
+    else if (prodChange >= 5) summary = `Panen per hari naik ${pct(prodChange)}.`;
+    else summary = 'Panen per hari relatif stabil.';
+    const dropped = prodChange !== null && prodChange <= -5;
+    if (dropped && !causes.length) add('Penyebab tidak terlihat dari catatan', 'Jumlah puyuh, pakan, dan kematian tidak menunjukkan perubahan berarti.', 'Tanyakan ke peternak hal di daftar "Perlu ditanyakan".');
+    if (dropped) checks.push('Lampu: apakah tetap menyala ±16 jam, sempat mati listrik?', 'Suhu: ada cuaca panas atau dingin ekstrem?', 'Air minum: pernah kosong atau kotor?', 'Stres: pindah kandang, bising, tikus, atau kucing?', 'Gejala sakit: lesu, mencret, ngorok?', 'Merek atau kualitas pakan berubah?');
+    return { now, old, prodChange, summary, causes, checks };
+  }
+  const dayNumber = (s) => Math.floor(Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)) / 864e5);
+
+  function renderAnalysis() {
+    const box = $('#analysis-body');
+    if (!analysisData) return;
+    const { records, k } = analysisData, days = +$('#analysis-days').value;
+    const a = analyze(records, k, days), n = a.now, o = a.old;
+    const val = (v, f) => (v === null ? '-' : f(v));
+    const cmp = (label, key, f, wide) => tile(label, val(n[key], f), 'Sebelumnya ' + val(o[key], f), wide);
+    const persen = (v) => angka(v, 1) + '%';
+    box.innerHTML =
+      `<p class="counts-note">${fmtDate(toDate(n.from))} – ${fmtDate(toDate(n.to))}, dibandingkan ${fmtDate(toDate(o.from))} – ${fmtDate(toDate(o.to))}. Hari ini belum dihitung.</p>` +
+      group('Kesimpulan', tile(a.causes.length ? `${a.causes.length} hal perlu diperiksa` : 'Tidak ada masalah yang terlihat', a.summary, '', true)) +
+      (a.causes.length ? '<h3 class="stat-title">🔎 Temuan dan kemungkinan penyebab</h3>' + a.causes.map((c) => `<div class="warn"><strong>${escapeHtml(c.title)}</strong><br>${escapeHtml(c.detail)}<br><em>Saran: ${escapeHtml(c.action)}</em></div>`).join('') : '') +
+      (a.checks.length ? '<h3 class="stat-title">❓ Perlu ditanyakan / diperhatikan</h3><div class="stat wide">' + a.checks.map((c) => `<small>• ${escapeHtml(c)}</small>`).join('') + '</div>' : '') +
+      group('🥚 Produksi', cmp('Panen per hari', 'perDay', kg) + cmp('Persentase bertelur', 'hdp', persen) + cmp('Total panen', 'eggKg', kg) + tile('Hari tercatat', `${n.recorded} dari ${days}`, `Sebelumnya ${o.recorded} dari ${days}`)) +
+      group('🌾 Pakan', cmp('Pakan per ekor/hari', 'gram', (v) => angka(v, 1) + ' g') + cmp('FCR (kg pakan per kg telur)', 'fcr', (v) => angka(v, 2))) +
+      group('🐦 Puyuh', cmp('Jumlah di akhir periode', 'pop', (v) => angka(v) + ' ekor') + cmp('Mati', 'dead', (v) => angka(v) + ' ekor') + cmp('Afkir', 'cull', (v) => angka(v) + ' ekor') + cmp('Telur rusak', 'damaged', kg)) +
+      group('💰 Penjualan', cmp('Telur terjual', 'soldKg', kg) + cmp('Nilai penjualan', 'soldValue', formatRupiah)) +
+      '<p class="counts-note">Analisa ini dibuat otomatis dari catatan peternak dengan patokan umum, bukan diagnosis. Kalau catatan kosong atau tidak lengkap, hasilnya kurang tepat.</p>';
+  }
+
+  async function loadAnalysis(uid) {
+    const u = users.find((z) => z.id === uid), box = $('#analysis-body');
+    $('#analysis-user-name').textContent = u ? (u.farm || u.name) : 'pengguna';
+    analysisUid = uid; analysisData = null;
+    box.innerHTML = '<p class="counts-note">Memuat data…</p>';
+    try {
+      const { records, settings } = PREVIEW_MODE ? previewDetail(uid) : await Services.puyuhku.userDetail(uid);
+      if (analysisUid !== uid) return;
+      analysisData = { records, k: kandangSummary(records, settings) };
+      renderAnalysis();
+    } catch (e) {
+      if (analysisUid === uid) box.innerHTML = `<p class="counts-note">${escapeHtml(describeError(e))} <button class="view-button" type="button" id="analysis-retry">Coba lagi</button></p>`;
+    }
+  }
+  $('#analysis-days').addEventListener('change', renderAnalysis);
+  $('#analysis-body').addEventListener('click', (e) => { if (e.target.closest('#analysis-retry')) loadAnalysis(analysisUid); });
+  $('#modal-analysis').addEventListener('click', () => { const uid = detailUid; if (uid) location.hash = '#analysis/' + uid; });
 
   // Data contoh, hanya dipakai saat mode pratinjau.
   function previewDetail(uid) {
