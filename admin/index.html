@@ -30,7 +30,7 @@ button,input{font:inherit}a{color:inherit;text-decoration:none}button{cursor:poi
 .select-chip{font-family:inherit}
 select.select-chip{padding-right:6px}
 .counts-note{border-radius:7px;background:#f5f8f1;padding:9px 10px;color:#627455;font-size:10px;line-height:1.6}
-.modal-details strong{word-break:break-all}
+.modal-details strong{overflow-wrap:anywhere}
 .view-button:focus-visible,.button:focus-visible,.nav-link:focus-visible,.logout-btn:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #4f8b5e;outline-offset:2px}
 .boot{position:fixed;inset:0;display:grid;place-items:center;background:var(--bg);color:#7b8578;font-size:12px;z-index:50}
 .login-view{position:fixed;inset:0;display:grid;place-items:center;padding:20px;background:var(--bg);z-index:40}
@@ -408,6 +408,12 @@ tbody td{color:#465243;border-color:#e1e6df}
 .dh-row{display:flex;align-items:center;gap:10px}.dh-row .dh-back{width:40px;height:40px;min-height:40px;flex:0 0 40px;margin:0;padding:0 0 4px;font-size:26px;position:static}
 .dh-name{min-width:0;flex:1}.dh-name h2{font-size:16px;margin:0}.dh-name p{margin:0;font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dh-status{display:flex;align-items:center;gap:8px;margin-top:3px}.dh-status small{font-size:11px;color:var(--muted)}
 .dh-actions{display:flex;gap:8px;margin-top:10px}.dh-actions .button{flex:1;justify-content:center;min-height:40px}.dh-actions [hidden]{display:none}
+/* Kepala detail pengguna dibuat ringkas dan sejajar. */
+.user-modal .dh-row .modal-close.modal-back{position:static;width:36px;height:36px;min-height:36px;flex:0 0 36px;margin:0;padding:0 0 4px;align-self:center}
+.dh-row .user-avatar.large{width:40px;height:40px;flex:0 0 40px;margin:0}
+.dh-name h2{line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dh-actions{margin-top:8px}.dh-actions .button{min-width:0;min-height:38px;height:38px;padding:0 6px;font-size:13px;white-space:nowrap}
+.drawer-head .drawer-tabs{margin-top:4px}.drawer-head .drawer-tabs button{height:42px}
 #note-save{white-space:nowrap;flex-shrink:0}
 #finance-link{margin-top:14px}
 #analysis-body{max-width:640px}#analysis-body .warn{line-height:1.6}#analysis-body .stat small{font-size:13px;line-height:1.7}
@@ -565,7 +571,7 @@ tbody td{color:#465243;border-color:#e1e6df}
     <section class="user-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
       <div class="drawer-head">
         <div class="dh-row"><button class="modal-close modal-back dh-back" id="modal-close" type="button" aria-label="Kembali">‹</button><div class="user-avatar large" id="modal-avatar">A</div><div class="dh-name"><h2 id="modal-title">Nama pengguna</h2><p id="modal-email"></p><div class="dh-status"><span class="status-badge" id="modal-status">Aktif</span><small id="modal-last"></small></div></div></div>
-        <div class="dh-actions"><a class="button button-primary" id="modal-wa" target="_blank" rel="noopener noreferrer" hidden>WhatsApp</a><button class="button button-secondary" id="modal-push" type="button">Kirim notifikasi</button><button class="button button-secondary" id="modal-analysis" type="button">📊 Analisa</button></div>
+        <div class="dh-actions"><a class="button button-primary" id="modal-wa" target="_blank" rel="noopener noreferrer" hidden>WhatsApp</a><button class="button button-secondary" id="modal-push" type="button">Notifikasi</button><button class="button button-secondary" id="modal-analysis" type="button">📊 Analisa</button></div>
         <div class="drawer-tabs" role="tablist"><button type="button" class="on" data-tab="summary">Kandang</button><button type="button" data-tab="finance">Keuangan</button><button type="button" data-tab="profile">Profil</button><button type="button" data-tab="notes" id="tab-notes">Catatan</button></div>
       </div>
       <div class="drawer-pane" data-pane="summary"><div id="modal-alerts" aria-live="polite"></div><div id="modal-activity" aria-live="polite"></div><div id="modal-kandang" aria-live="polite"></div></div>
@@ -2061,7 +2067,7 @@ return {
     return `<select class="select-chip" id="money-month" aria-label="Pilih periode" style="width:100%;margin-bottom:4px">${[...months, 'all'].map((m) => `<option value="${escapeHtml(m)}"${m === month ? ' selected' : ''}>${m === 'all' ? 'Semua periode' : escapeHtml(monthLabel(m))}</option>`).join('')}</select>` +
       group('Arus kas',
         tile('Uang masuk', formatRupiah(total(list, 'income'))) + tile('Uang keluar', formatRupiah(total(list, 'expense'))) +
-        tile('Arus kas', formatRupiah(total(list, 'income') - total(list, 'expense')), 'Bukan laba bersih', true)) +
+        tile('Selisih', formatRupiah(total(list, 'income') - total(list, 'expense')), 'Bukan laba bersih', true)) +
       `<h3 class="stat-title">Piutang · ${formatRupiah(debts.reduce((a, x) => a + dueOf(x), 0))}</h3>` +
       (debts.length ? debts.map((x) => `<div class="line"><div>${escapeHtml(x.buyer || 'Tanpa nama')}<small>${escapeHtml(fmtDate(toDate(x.date)))}</small></div><strong>${formatRupiah(dueOf(x))}</strong></div>`).join('') : '<p class="counts-note">Tidak ada piutang.</p>');
   }
