@@ -1027,6 +1027,15 @@ window.Services = window.Services || {};
     throw new Error(detail || error.message);
   };
 
+  service.explainAnalysis = async (data) => {
+    const { data: out, error } = await sb.functions.invoke("analisa", { body: { data } });
+    if (!error) return out.text;
+    let detail = "";
+    try { detail = (await error.context.json()).error || ""; } catch (_) {}
+    if (error.context?.status === 404 || error.name === "FunctionsFetchError") detail = "Fungsi analisa belum dipasang di Supabase, atau tidak ada koneksi.";
+    throw new Error(detail || error.message);
+  };
+
   // 20 catatan yang paling baru disimpan oleh satu pengguna.
   service.recentActivity = async (uid) => {
     const { data, error } = await sb.from("records").select("coll,id,data,updated_at")
@@ -2124,7 +2133,7 @@ return {
 
   // ---------- Analisa peternakan ----------
   // Aturan sederhana (bukan AI): bandingkan dua periode, lalu cari hal di catatan yang berubah bersamaan.
-  let analysisUid = null, analysisData = null;
+  let analysisUid = null, analysisData = null, aiData = null;
   function analyze(records, k, days) {
     // Hari ini belum selesai, jadi periode berakhir kemarin.
     const period = (offset) => {
@@ -2207,9 +2216,14 @@ return {
     const val = (v, f) => (v === null ? '-' : f(v));
     const cmp = (label, key, f, wide) => tile(label, val(n[key], f), 'Sebelumnya ' + val(o[key], f), wide);
     const persen = (v) => angka(v, 1) + '%';
+    // Hanya angka yang dikirim ke AI: tanpa nama, email, nomor, atau catatan bebas peternak.
+    const angkaSaja = (p) => Object.fromEntries(['perDay', 'eggKg', 'hdp', 'recorded', 'layAvg', 'pop', 'dead', 'cull', 'damaged', 'gram', 'fcr', 'feedTypes', 'soldKg'].map((key) => [key, key === 'feedTypes' ? p[key].filter((t) => ['Layer', 'Pembesaran', 'Lainnya'].includes(t)) : p[key]]));
+    aiData = { hariPerPeriode: days, sekarang: angkaSaja(n), sebelumnya: angkaSaja(o), ringkasan: a.summary, temuan: a.causes.map((c) => c.title + ': ' + c.detail), perhatian: a.checks,
+      keterangan: 'perDay=kg telur/hari; hdp=% bertelur; layAvg=rata-rata puyuh bertelur; pop=jumlah puyuh; dead=mati; cull=afkir; damaged=kg telur rusak; gram=pakan g/ekor/hari; fcr=kg pakan per kg telur; recorded=hari tercatat' };
     box.innerHTML =
       `<p class="counts-note">${fmtDate(toDate(n.from))} – ${fmtDate(toDate(n.to))}, dibandingkan ${fmtDate(toDate(o.from))} – ${fmtDate(toDate(o.to))}. Hari ini belum dihitung.</p>` +
       group('Kesimpulan', tile(a.causes.length ? `${a.causes.length} hal perlu diperiksa` : 'Tidak ada masalah yang terlihat', a.summary, '', true)) +
+      '<button class="button button-primary" type="button" id="analysis-ai" style="width:100%;margin-top:10px">✨ Jelaskan dengan AI</button><div id="analysis-ai-out" aria-live="polite"></div>' +
       (a.causes.length ? '<h3 class="stat-title">🔎 Temuan dan kemungkinan penyebab</h3>' + a.causes.map((c) => `<div class="warn"><strong>${escapeHtml(c.title)}</strong><br>${escapeHtml(c.detail)}<br><em>Saran: ${escapeHtml(c.action)}</em></div>`).join('') : '') +
       (a.checks.length ? '<h3 class="stat-title">❓ Perlu ditanyakan / diperhatikan</h3><div class="stat wide">' + a.checks.map((c) => `<small>• ${escapeHtml(c)}</small>`).join('') + '</div>' : '') +
       group('🥚 Produksi', cmp('Panen per hari', 'perDay', kg) + cmp('Persentase bertelur', 'hdp', persen) + cmp('Total panen', 'eggKg', kg) + tile('Hari tercatat', `${n.recorded} dari ${days}`, `Sebelumnya ${o.recorded} dari ${days}`)) +
@@ -2233,6 +2247,21 @@ return {
       if (analysisUid === uid) box.innerHTML = `<p class="counts-note">${escapeHtml(describeError(e))} <button class="view-button" type="button" id="analysis-retry">Coba lagi</button></p>`;
     }
   }
+  async function explainAI() {
+    const btn = $('#analysis-ai'), out = $('#analysis-ai-out');
+    const show = (html) => { out.innerHTML = html; };
+    btn.disabled = true; btn.textContent = 'AI sedang membaca…';
+    try {
+      if (PREVIEW_MODE) throw new Error('AI tidak tersedia di mode pratinjau.');
+      const text = await Services.puyuhku.explainAnalysis(aiData);
+      show(`<h3 class="stat-title">✨ Penjelasan AI</h3><div class="stat wide" style="white-space:pre-line;font-size:13px;line-height:1.7">${escapeHtml(text)}</div><p class="counts-note">Dibuat oleh AI (Gemini), bisa keliru. Cek lagi ke peternak.</p>`);
+      btn.hidden = true;
+    } catch (e) {
+      show(`<p class="counts-note">${escapeHtml((e && e.message) || 'Gagal')}</p>`);
+      btn.disabled = false; btn.textContent = '✨ Jelaskan dengan AI';
+    }
+  }
+  $('#analysis-body').addEventListener('click', (e) => { if (e.target.closest('#analysis-ai')) explainAI(); });
   $('#analysis-days').addEventListener('change', renderAnalysis);
   $('#analysis-body').addEventListener('click', (e) => { if (e.target.closest('#analysis-retry')) loadAnalysis(analysisUid); });
   $('#modal-analysis').addEventListener('click', () => { const uid = detailUid; if (uid) location.hash = '#analysis/' + uid; });
