@@ -2173,7 +2173,7 @@ return {
       const soldKg = sales.reduce((a, x) => a + num(x.kgEquivalent ?? x.qty), 0);
       const soldValue = sales.reduce((a, x) => a + num(x.total), 0);
       const pop = k.popAt(to);
-      return { from, to, recorded: recorded.length, eggKg, perDay, layAvg, hdp, dead, cull, damaged, gram, feedKg, feedTypes, soldKg, soldValue, pop, popStart: k.popAt(from),
+      return { from, to, recorded: recorded.length, eggKg, perDay, layAvg, hdp, dead, cull, damaged, gram, feedDays, feedKg, feedTypes, soldKg, soldValue, pop, popStart: k.popAt(from),
         deadPct: pop + dead > 0 ? dead / (pop + dead) * 100 : 0, damagedPct: eggKg + damaged > 0 ? damaged / (eggKg + damaged) * 100 : 0,
         fcr: gram !== null && perDay > 0 && feedDays > 0 ? (feedKg / feedDays) / perDay : null };
     };
@@ -2184,6 +2184,9 @@ return {
     const add = (title, detail, action) => causes.push({ title, detail, action });
     const pct = (n) => angka(n, 1) + '%';
 
+    // Seekor puyuh paling banyak bertelur sekali sehari, jadi di atas 100% berarti ada data yang salah.
+    const over = [now, old].filter((p) => p.hdp !== null && p.hdp > 100);
+    if (over.length) add('Data perlu dicek: persentase bertelur di atas 100%', `Tercatat ${over.map((p) => pct(p.hdp)).join(' dan ')}. Angka ini tidak mungkin, jadi jangan dianggap produksi bagus.`, 'Cek jumlah puyuh yang tercatat, setelan berat telur, dan apakah panen beberapa hari dicatat dalam satu hari.');
     if (now.recorded < days * 0.7) add('Catatan panen tidak lengkap', `Hanya ${now.recorded} dari ${days} hari yang ada catatan panen, jadi angka bisa meleset.`, 'Minta peternak mencatat panen setiap hari.');
     const layChange = change(now.layAvg || null, old.layAvg || null);
     if (layChange !== null && layChange <= -3) add('Puyuh yang bertelur berkurang', `Rata-rata dari ${angka(old.layAvg)} menjadi ${angka(now.layAvg)} ekor. Mati ${angka(now.dead)}, afkir ${angka(now.cull)} ekor pada periode ini.`, 'Tambah bibit pengganti supaya produksi kembali.');
@@ -2234,6 +2237,9 @@ return {
       (a.checks.length ? '<h3 class="stat-title">❓ Perlu ditanyakan / diperhatikan</h3><div class="stat wide">' + a.checks.map((c) => `<small>• ${escapeHtml(c)}</small>`).join('') + '</div>' : '') +
       group('🥚 Produksi', cmp('Panen per hari', 'perDay', kg) + cmp('Persentase bertelur', 'hdp', persen) + cmp('Total panen', 'eggKg', kg) + tile('Hari tercatat', `${n.recorded} dari ${days}`, `Sebelumnya ${o.recorded} dari ${days}`)) +
       group('🌾 Pakan', cmp('Pakan per ekor/hari', 'gram', (v) => angka(v, 1) + ' g') + cmp('FCR (kg pakan per kg telur)', 'fcr', (v) => angka(v, 2))) +
+      (n.gram === null ? `<p class="counts-note">${n.feedDays < Math.ceil(days / 2)
+        ? `Data pakan periode ini belum cukup: baru ${n.feedDays} dari ${days} hari yang bisa dihitung, minimal ${Math.ceil(days / 2)}. Pemakaian pakan dihitung di antara dua catatan stok (beli atau cek stok). Minta peternak cek stok pakan, lalu buka analisa lagi.`
+        : 'Data pakan periode ini tidak bisa dihitung: catatan stok tidak menunjukkan pakan berkurang, atau jumlah puyuh belum tercatat. Minta peternak cek stok pakan.'}</p>` : '') +
       group('🐦 Puyuh', cmp('Jumlah di akhir periode', 'pop', (v) => angka(v) + ' ekor') + cmp('Mati', 'dead', (v) => angka(v) + ' ekor') + cmp('Afkir', 'cull', (v) => angka(v) + ' ekor') + cmp('Telur rusak', 'damaged', kg)) +
       group('💰 Penjualan', cmp('Telur terjual', 'soldKg', kg) + cmp('Nilai penjualan', 'soldValue', formatRupiah)) +
       '<p class="counts-note">Analisa ini dibuat otomatis dari catatan peternak dengan patokan umum, bukan diagnosis. Kalau catatan kosong atau tidak lengkap, hasilnya kurang tepat.</p>';
